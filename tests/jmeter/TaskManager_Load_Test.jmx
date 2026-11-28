@@ -50,6 +50,10 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="350 ms pacing for overlapping users" enabled="true">
+          <stringProp name="ConstantTimer.delay">350</stringProp>
+        </ConstantTimer>
+        <hashTree/>
       </hashTree>
     </hashTree>
   </hashTree>

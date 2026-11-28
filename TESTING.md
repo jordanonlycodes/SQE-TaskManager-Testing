@@ -21,7 +21,7 @@ Both repositories were cloned to separate directories. `git rev-parse HEAD` in t
 
 Python 3.11.9 and the pinned requirements were installed. The sandbox blocked SQLAlchemy's compiled extension files, so only those extension files were disabled **inside the disposable virtual environment**, allowing SQLAlchemy's included pure-Python modules to load. The original repository files were not edited. `python app.py` started the app and live checks confirmed GET `/tasks` returned JSON and a missing task returned a 404 HTML response.
 
-JMeter needed unrestricted local execution for Java's Windows preferences registry and a local non-GUI Log4j configuration. The two actual runs then completed and produced JTL files and dashboards. The local Log4j workaround is not part of the test plan and does not change its HTTP workload.
+JMeter needed unrestricted local execution for Java's Windows preferences registry and a local non-GUI Log4j configuration. Initial unpaced runs completed, but their JTL files showed only 1 and 2 active threads at once because the fast requests finished during ramp-up. Those genuine first runs are retained under `evidence/jmeter/exploratory_unpaced/` and excluded from the final comparison. A 350 ms constant timer was then added to the shared plan, and both configurations were rerun. The local Log4j workaround is not part of the test plan and does not change its HTTP workload.
 
 ### Reproduce on Ahmad's machine
 
@@ -75,7 +75,7 @@ Keep the raw outputs. Review the exit code and failed assertions; investigate ea
 
 ## Phase 3: JMeter performance testing
 
-The plan `tests/jmeter/TaskManager_Load_Test.jmx` targets only `http://127.0.0.1:5000/tasks` with HTTP GET and a response-code assertion for 200. The thread count is a command-line property. Ramp-up is 5 seconds and loops are 20 per user in both runs. The actual sample counts were 100 and 400.
+The plan `tests/jmeter/TaskManager_Load_Test.jmx` targets only `http://127.0.0.1:5000/tasks` with HTTP GET and a response-code assertion for 200. The thread count is a command-line property. Ramp-up is 5 seconds, loops are 20 per user, and a 350 ms constant timer paces requests in both runs. The actual sample counts were 100 and 400; the JTL `allThreads` field reached 5 and 20 respectively.
 
 After the empty database is established and the stable server is running, do not perform Postman writes or other tests during the load runs. In separate commands from the repository root, using the installed JMeter 5.6.3 `bin\jmeter.bat`:
 
@@ -90,13 +90,13 @@ Set `$jmeter` to the full path of JMeter's `bin\jmeter.bat`. Each report directo
 | Metric | 5 users | 20 users |
 |---|---:|---:|
 | Actual samples | 100 | 400 |
-| Average response time | 15.30 ms | 17.45 ms |
-| Minimum / maximum | 9 / 134 ms | 8 / 43 ms |
-| 95th percentile | 21 ms | 27 ms |
-| Throughput | 16.94 requests/s | 80.91 requests/s |
+| Average response time | 21.23 ms | 22.82 ms |
+| Minimum / maximum | 6 / 248 ms | 9 / 140 ms |
+| 95th percentile | 31 ms | 38 ms |
+| Throughput | 9.56 requests/s | 35.49 requests/s |
 | Errors / error rate | 0 / 0.00% | 0 / 0.00% |
 
-The 20-user run delivered about 4.8 times the measured throughput while mean latency rose 2.15 ms and p95 rose 6 ms. The 134 ms maximum in the 5-user run occurred on its first sample, consistent with a startup effect. Both runs had zero errors. These are two single local runs of a small empty-list response, not a capacity claim.
+The 20-user run delivered about 3.7 times the measured throughput while mean latency rose 1.59 ms and p95 rose 7 ms. The 248 ms maximum in the 5-user run occurred on its first sample, consistent with a startup effect. Both runs had zero errors and reached the requested active thread counts. These are two single local runs of a small empty-list response, not a capacity claim.
 
 ## Phase 4: evidence and findings
 
@@ -116,9 +116,10 @@ The team remote is currently empty and this connection cannot push. Local commit
 - **CRUD and negative testing:** the first five requests cover create, read, update, and delete. The last three check missing or invalid data and a deleted ID.
 - **Collection variables:** `base_url` avoids repeating the host. `task_id` is captured from POST so tests do not rely on a fixed database ID.
 - **Newman:** Postman's command-line runner, used here for eight executed requests and a saved machine-readable report.
-- **Virtual users, ramp-up, loops:** JMeter threads emulate users. Ramp-up spreads their start over 5 seconds. Each user sends 20 GET requests.
+- **Virtual users, ramp-up, loops:** JMeter threads emulate users. Ramp-up spreads their start over 5 seconds. Each user sends 20 GET requests, paced 350 ms apart so all configured users overlap.
 - **Response time, throughput, percentile, error rate:** latency is time per request; throughput is requests per second; 95th percentile is the time at or below which 95% of samples fall; error rate is failed samples divided by total samples.
 - **JTL and Git:** a JTL stores each JMeter sample. A branch isolates work, commits record reviewable changes, and a pull request asks the lead to review before merging.
 - **Likely viva question:** “Why are the error assertions HTML?” The pinned Flask app has no custom JSON error handler, and the live negative requests returned HTML.
-- **Likely viva question:** “Which run was faster?” The 5-user run had lower mean latency (15.30 ms versus 17.45 ms); the 20-user run handled more requests per second (80.91 versus 16.94). Both had zero errors.
+- **Likely viva question:** “Which run was faster?” The 5-user run had lower mean latency (21.23 ms versus 22.82 ms); the 20-user run handled more requests per second (35.49 versus 9.56). Both had zero errors.
+- **Likely viva question:** “Why add a timer?” Without pacing, the 20 fast requests per thread ended before the 5-second ramp-up completed. The corrected JTL files show 5 and 20 active threads, as required.
 - **Demonstration order:** show the exact original commit, run the local app, execute the collection, show the captured ID and results, run the two JMeter configurations separately, then show the raw JTL files and calculated comparison.
