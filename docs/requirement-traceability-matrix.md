@@ -1,6 +1,6 @@
 # Requirement traceability matrix
 
-This matrix retains the original planned-coverage mapping. The [execution summary](../tests/manual/execution-summary.md) records 26 PASS and 4 FAIL; that does not remove the coverage limits below. Ranges are inclusive. Setup actions alone do not establish formal acceptance coverage. Requirements and quality expectations retain their [provenance](functional-requirements.md).
+This matrix retains the original 30-case planned-coverage mapping. Its tables describe that core scope; complementary integrated coverage is listed separately below. The [execution summary](../tests/manual/execution-summary.md) records 26 PASS and 4 FAIL; that does not remove the coverage limits below. Ranges are inclusive. Setup actions alone do not establish formal acceptance coverage. Requirements and quality expectations retain their [provenance](functional-requirements.md).
 
 | Requirement | Test scenario | Test case IDs | Testing technique | Interface | Coverage and limits |
 |---|---|---|---|---|---|
@@ -86,3 +86,18 @@ Other gaps include API empty-string titles, invalid/null title edits, invalid PU
 | Unchanged fields | WB-002 PASS | Optional omissions preserve values; no explicit-null clearing contract asserted |
 
 Five WB cases are additional designs in a different testing scope, not additional black-box cases. Function statement/branch coverage is 100%, not whole-application coverage. Full [white-box analysis](white-box-testing.md) and [defect register](../evidence/defects/defect-register.md) preserve provenance and limits.
+
+## Integrated complementary coverage
+
+The frozen 30-case IDs, inputs and expected outcomes are unchanged. The following integrated checks resolve some core-scope gaps without claiming full requirement coverage or adding formal manual cases.
+
+| Requirements | Integrated checks | Remaining limits |
+|---|---|---|
+| FR-01, FR-02; QR-01, QR-05 | Corrected Selenium TC-001–TC-003 repeat the canonical Enter/Add inputs with UI/API snapshots and refresh assertions | Headless Chrome only; the proposed nonblank/consistency policies remain inferred |
+| FR-02 | Postman collection and single-task GET, update readback and final list check | One small isolated dataset; ordering and large collections absent |
+| FR-03, FR-05, FR-08 | Postman PUT changes title, completed=true and a valid deadline; separate GET confirms saved values | Normal API deadline replacement is now covered; UI deadline controls remain absent, invalid PUT dates and explicit API completed=false remain gaps |
+| FR-01, FR-04, FR-09, FR-10, FR-11 | Postman valid creation/deletion, deleted-ID read, missing-title and invalid-date POST | Selected samples only; broader input/error combinations remain gaps |
+| FR-08 / QR-04 | Ahmad's separate null-clearing reproduction corroborates BUG-005 | Same inferred acceptance policy; not a sixth defect or another formal manual case |
+| FR-02 performance | JMeter GET /tasks at 5 and 20 users | Empty dataset, two short local runs; no mixed writes, sustained load or capacity conclusion |
+
+See [the corrected Postman guide](../TESTING.md), [Selenium results](../evidence/selenium/README.md) and [integration audit](final-integration-audit.md). Counts and pass rates remain separate by testing scope.

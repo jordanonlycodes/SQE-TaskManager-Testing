@@ -1,6 +1,6 @@
 # SQE Task Manager Testing Project
 
-University Software Quality Engineering testing repository for [BinaryNectar/task-manager](https://github.com/BinaryNectar/task-manager), pinned commit `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`. Branch: `testing/core`. Project lead: **Bilal Malik (24P-3061)**. Team members: **Fatima Khan** and **Ahmad Ali Shah**; their roll numbers were not supplied.
+University Software Quality Engineering testing repository for [BinaryNectar/task-manager](https://github.com/BinaryNectar/task-manager), pinned commit `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`. All three testing contributions and supplementary defect evidence are integrated on `main`. Project lead: **Bilal Malik (24P-3061)**. Team members: **Fatima Khan** and **Ahmad Ali Shah**; their roll numbers were not supplied.
 
 Core evidence audit is complete. **Black-box: 30 designed cases, 26 PASS, 4 FAIL, 86.67% pass rate. White-box: five PASS**, with 100% measured statement and branch coverage for the selected TaskService.update_task function. Entire services.py coverage is 48.08% statements, 66.67% branches, 52% rounded combined. These scopes are distinct; no whole-application correctness claim is made.
 
@@ -13,6 +13,9 @@ Core evidence audit is complete. **Black-box: 30 designed cases, 26 PASS, 4 FAIL
 | Evidence | [Audit and limitations](docs/evidence-audit.md), [manual index](evidence/manual/README.md), [white-box index](evidence/whitebox/README.md), [original hashes](evidence/audit/original-artifacts.csv) |
 | Defects | [Five-report register](evidence/defects/defect-register.md), [candidate history](evidence/defects/defect-candidates.md) |
 | Environment | [Versions, Python workaround and isolation](docs/test-environment.md) |
+| Selenium | [Fatima's scripts and setup](tests/selenium/README.md), [corrected 3/3 PASS and historical runs](evidence/selenium/README.md) |
+| API and performance | [Ahmad's execution guide](TESTING.md), [corrected Postman 10 requests / 10 assertion blocks / zero failures](evidence/postman/verification_corrected/README.md), [JMeter final comparison](evidence/jmeter/performance_comparison.md) |
+| Final integration | [Compliance, verified results, submission checklist and report-generation paths](docs/final-integration-audit.md) |
 
 Technique totals remain EP 7, BVA 6, DTT 4, STT 6, SBT 2, EG 5. Only TC-026–TC-029 fail. BUG-001 is a separate documented UI deadline discrepancy. Expected nonblank/null/type validation and null-clearing policies remain explicitly inferred quality expectations, not falsely attributed upstream specifications.
 
@@ -22,10 +25,10 @@ The original white-box run remains **5 passed in 0.41 s**. A separate verificati
 
 Use `uv pip show` in the existing Python 3.11.18 environment: it has no pip module. The reported Python 3.14 compatibility issue is an environment setup limitation, not an application defect; its original traceback was not retained.
 
-Known gaps include UI deadline cases/controls, normal API deadline replacement, invalid PUT dates and wider retrieval/type combinations. White-box coverage is limited to one selected method and five of nine feasible explicit decision paths. Partner Selenium, Postman and JMeter files/branches and PRs are untouched. No final assignment PDF or consolidated submission report is generated; partner review/integration remains pending. No handout was found for independent rubric validation.
+Known gaps include UI deadline cases/controls, invalid PUT dates and wider retrieval/type combinations. Normal API deadline replacement, title editing and completion now have complementary Postman coverage; the original 30-case design is unchanged. White-box coverage is limited to one selected method and five of nine feasible explicit decision paths. PRs #1–#4 are merged with contributor histories preserved. The final assignment report/PDF is deferred to the next phase. No handout was found for independent rubric validation; the integrated audit uses the supplied assignment requirements.
 
-Recheck artifacts with `python scripts/audit_core_evidence.py`. Do not commit databases, virtual environments, credentials, node_modules or generated caches. Push only testing/core; no force-push or merge.
+Recheck core artifacts without executing tests using `python scripts/audit_core_evidence.py`; see the integrated audit for the other evidence checks. Do not commit databases, virtual environments, credentials, node_modules or generated caches. Use a documentation branch and reviewed pull request for reconciliation; do not rewrite contributor history.
 
 ## Ahmad: API and performance testing
 
-The [API and performance testing guide](TESTING.md) documents Ahmad Ali Shah's Postman and JMeter setup, safe Windows database isolation, final measured results, and limitations. The [Postman evidence index](evidence/postman/README.md) separates the accepted original eight-request run from the expanded safety verification. The [JMeter evidence index](evidence/jmeter/README.md) separates corrected concurrent runs from exploratory unpaced results.
+The [API and performance testing guide](TESTING.md) documents Ahmad Ali Shah's Postman and JMeter setup, safe Windows database isolation, final measured results, and limitations. The [Postman evidence index](evidence/postman/README.md) separates the corrected ten-request run from the preserved original eight-request run and intentional safety checks. The [JMeter evidence index](evidence/jmeter/README.md) separates corrected concurrent runs from exploratory unpaced results. Final JMeter means are 21.23/22.82 ms, throughput 9.5639/35.4925 requests/s, and errors 0% at 5/20 users; these short local GET-only runs do not establish production capacity.

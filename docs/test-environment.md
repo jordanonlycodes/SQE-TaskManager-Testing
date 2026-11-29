@@ -4,7 +4,7 @@
 |---|---|
 | Application revision | 83d90a8b6bf970a93028e56f1dbe66926bbbeab0; local HEAD and tracked-source integrity verified |
 | Upstream | https://github.com/BinaryNectar/task-manager |
-| Testing branch | testing/core |
+| Integrated branch | main; original core execution originated on testing/core |
 | OS | Arch Linux; recorded kernel 7.3.4-arch1-2, x86_64 |
 | Python | 3.11.18; /home/jordan/Desktop/SQE/task-manager/.venv311 |
 | Environment creator | uv 0.13.9 in .venv311/pyvenv.cfg; pip module absent, verified |
@@ -43,4 +43,8 @@ The upstream pytest autouse fixture drops/recreates tables; never run it from a 
 
 Original checkout status remains the preexisting untracked tasks.db and __pycache__/; no tracked source changes. Hash checks around the safety verification include original tracked files, the original database and both manual databases. Existing source is pinned, not fixed. [The evidence audit](evidence-audit.md) records 770 original evidence files and all verification limits.
 
-Partner Selenium/Postman/JMeter files and branches are untouched. No PR merge or final PDF is performed. No handout was found in inspected SQE/project files, so university rubric-specific deliverables cannot be independently checked. No missing student roll numbers are invented.
+PRs #1–#4 are now merged with original evidence and contributor histories preserved. The core audit and this integration audit did not rerun partner tests. The final PDF remains deferred. No handout was found in inspected SQE/project files; assignment compliance uses the lead's supplied task requirements. No missing student roll numbers are invented.
+
+## Integrated partner environments
+
+The manual/WB environment table above describes Bilal's Arch/Python 3.11.18 run. Fatima's final Selenium report records Python 3.11.9, Node 26.13.1 and headless Chrome 158.0.8127.88; Ahmad's API/JMeter records describe Windows/Python 3.11.9, Newman 6.2.3 and JMeter 5.6.3. These are separate execution environments, not one shared run. Use the override paths in [Selenium setup](../tests/selenium/README.md) and the guarded disposable-database helper in [API/performance setup](../TESTING.md). The [integration audit](final-integration-audit.md) identifies final evidence paths and retained environment/cleanup limitations.

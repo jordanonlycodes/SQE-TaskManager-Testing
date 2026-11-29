@@ -36,6 +36,8 @@ The runner uses Selenium `Builder` to launch Chrome, `By` locators for the page 
 
 ## Evidence and results
 
+The final corrected [report](../../evidence/selenium/runs/2026-11-29T15-56-36-121Z-716d75bb/test-report.json) and [log](../../evidence/selenium/runs/2026-11-29T15-56-36-121Z-716d75bb/execution.log) record **3/3 PASS**, zero blocked cases, and zero screenshot or cleanup failures. The preserved blocked attempt and earlier successful runs are separate historical executions, not extra formal cases.
+
 The pre-correction run artifacts at the root of `evidence/selenium/` are retained byte-for-byte, along with the cleanup diagnostics. Each new execution writes `TC-*.png`, `execution.log`, and `test-report.json` into its unique run directory. See [the evidence index](../../evidence/selenium/README.md). The report measures the original app revision with `git rev-parse HEAD` for every run. It records browser/runtime versions, actual observations, per-case outcomes, screenshot status, server output, and cleanup status.
 
 Chrome headless is the only browser configuration exercised. External jsDelivr styling/icons and other browser engines are not asserted. Native browser validation messages can vary by browser; only the specified no-task-created outcome is checked for TC-002/TC-003.
