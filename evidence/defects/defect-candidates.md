@@ -1,0 +1,16 @@
+# Unverified defect candidates
+
+All entries: **Candidate — requires verification**. Actual result: **Not Executed**. No formal case outcome or confirmed severity/priority is assigned. Inspection of source suggests where to look; it is not runtime evidence.
+
+| Candidate | Suspected discrepancy and inspection basis | Case / planned verification | Requirement provenance |
+|---|---|---|---|
+| CAND-01 | README describes deadline creation/editing controls; static/index.html has no deadline field or editor. | No deadline UI case exists among the 30. During later authorized UI review, compare rendered controls with README; do not report a formal case failure without execution. TC-004 and TC-029 cover API aspects only. | FR-07/FR-08 explicitly documented UI features. |
+| CAND-02 | Null title could cause HTTP 500: routes checks field presence, model title is non-nullable, and service commits it without route-level null validation. | TC-026: capture POST status/body and before/after lists; expected 400 and no insertion. | QR-02 inferred graceful validation; FR-01 does not define null handling. |
+| CAND-03 | Numeric deadline could cause HTTP 500: format_date passes truthy input to strptime and catches ValueError, not TypeError. | TC-027: capture response and collection state; expected 400 and no insertion. | QR-03 inferred graceful type handling; FR-10 date representation documented. |
+| CAND-04 | API might accept whitespace-only titles: no trimming/nonblank guard appears in POST path, unlike UI trimming. | TC-028 with exactly three spaces; compare with TC-003 results only after both are executed. | QR-01/QR-05 inferred expectations, not explicit README rejection rules. |
+| CAND-05 | Existing deadline might not clear: service.update_task applies deadline only when it is not None. | TC-029: PUT null and subsequent GET; expected 200 and persisted null. | QR-04 inferred clearing semantics; normal FR-08 editing is documented. |
+| CAND-06 | README promises an Edit modal; UI source uses window.prompt for title only. | No dedicated formal case asserts modal presentation. TC-022/TC-024 use the actual prompt. Later UI/documentation review can establish the discrepancy without redefining those outcomes. | README Web UI Usage step 4. |
+| CAND-07 | README broadly says endpoints return JSON, but routes use Flask abort without a custom JSON error handler; error responses may be HTML. | Observe and retain 400/404 response content types during supplied API cases. They assert status/state, not JSON error bodies; do not fail them solely on this candidate. | README API Endpoints says endpoints accept/return JSON; error representation is not separately specified. |
+| CAND-08 | strptime may accept some non-zero-padded date strings despite README’s YYYY-MM-DD wording. | No supplied case isolates date padding. Later agreed exploration would be needed; do not add a formal case or assume outcome here. | FR-10 documented representation; strict lexical rejection policy needs clarification. |
+
+See [the template](defect-report-template.md). Record actual observations before deciding whether a candidate is confirmed, rejected, a documentation issue, or a proposed requirement change. No application fixes are part of this work.
