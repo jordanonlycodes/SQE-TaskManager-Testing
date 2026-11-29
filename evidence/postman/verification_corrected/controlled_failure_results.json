@@ -1,0 +1,2865 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "1a32ec03-fa13-441f-9a0c-1321f55df138",
+        "name": "01 List tasks",
+        "request": {
+          "url": {
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "8b3682e9-5335-43cd-877c-64f2b8542f2d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.collectionVariables.unset('task_id');",
+                "pm.variables.set('task_id', '');",
+                "pm.collectionVariables.unset('baseline_ids');"
+              ],
+              "_lastExecutionId": "4a864367-2288-40c1-9e82-fa9e5339e528"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "c1eed62d-8258-444c-bbdd-d28ef7eabe19",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 and JSON task array', function () {",
+                "  pm.response.to.have.status(200);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                "  const rows = pm.response.json();",
+                "  pm.expect(rows).to.be.an('array');",
+                "function taskShape(t) {",
+                "  pm.expect(t).to.be.an('object');",
+                "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                "  pm.expect(t.id).to.be.a('number');",
+                "  pm.expect(t.title).to.be.a('string');",
+                "  pm.expect(t.completed).to.be.a('boolean');",
+                "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                "}",
+                "  rows.forEach(taskShape);",
+                "  pm.collectionVariables.set('baseline_ids', JSON.stringify(rows.map(t => t.id).sort((a, b) => a - b)));",
+                "});"
+              ],
+              "_lastExecutionId": "b947725f-5430-48cc-9082-70c4504f1716"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a580dbf7-d4b5-4de0-b7be-26dd0c6814a3",
+        "name": "02 Create valid task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"deadline\":\"2026-12-01\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "ecf53b28-1abd-422c-9ad8-49e9fef2cf4f",
+              "type": "text/javascript",
+              "exec": [
+                "pm.collectionVariables.unset('task_id');",
+                "pm.variables.set('task_id', '');"
+              ],
+              "_lastExecutionId": "6d1e159d-2bab-43aa-90a2-42e8b1516f89"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "de9309fa-ab4c-4089-a689-ea523a8fc8a4",
+              "type": "text/javascript",
+              "exec": [
+                "let validatedId = null;",
+                "pm.test('201 and created task fields', function () {",
+                "  pm.response.to.have.status(201);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                "  const t = pm.response.json();",
+                "function taskShape(t) {",
+                "  pm.expect(t).to.be.an('object');",
+                "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                "  pm.expect(t.id).to.be.a('number');",
+                "  pm.expect(t.title).to.be.a('string');",
+                "  pm.expect(t.completed).to.be.a('boolean');",
+                "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                "}",
+                "  taskShape(t);",
+                "  pm.expect(t.title).to.eql('SQE API Task');",
+                "  pm.expect(t.deadline).to.eql('2026-12-01');",
+                "  pm.expect(t.completed).to.eql(false);",
+                "  pm.expect(Number.isSafeInteger(t.id) && t.id > 0, 'created ID must be a positive safe integer').to.eql(true);",
+                "  validatedId = t.id;",
+                "});",
+                "if (validatedId === null) {",
+                "  pm.collectionVariables.unset('task_id');",
+                "  pm.variables.set('task_id', '');",
+                "  console.error('Creation failed validation; skipping task-specific GET, PUT and DELETE requests.');",
+                "  pm.execution.setNextRequest('07 Create without title');",
+                "} else {",
+                "  pm.collectionVariables.set('task_id', String(validatedId));",
+                "  pm.variables.set('task_id', String(validatedId));",
+                "}"
+              ],
+              "_lastExecutionId": "d8677c61-9199-4e61-baec-7e516d5a188c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7e31ab19-572e-4542-bd14-9c82d149714e",
+        "name": "03 Retrieve created task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks",
+              "{{task_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "cfc16665-3da1-4ffd-9b6d-0ffa777b27d8",
+              "type": "text/javascript",
+              "exec": [
+                "const capturedId = pm.collectionVariables.get('task_id');",
+                "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                "    !Number.isSafeInteger(Number(capturedId))) {",
+                "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                "  console.error(reason);",
+                "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                "  pm.execution.skipRequest();",
+                "} else {",
+                "  pm.variables.set('task_id', capturedId);",
+                "}"
+              ]
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "cb43698f-6c30-4372-bbd6-d5ce76767b20",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 and captured task is returned', function () {",
+                "  pm.response.to.have.status(200);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                "  const t = pm.response.json();",
+                "function taskShape(t) {",
+                "  pm.expect(t).to.be.an('object');",
+                "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                "  pm.expect(t.id).to.be.a('number');",
+                "  pm.expect(t.title).to.be.a('string');",
+                "  pm.expect(t.completed).to.be.a('boolean');",
+                "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                "}",
+                "  taskShape(t);",
+                "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+                "  pm.expect(t.title).to.eql('SQE API Task');",
+                "  pm.expect(t.deadline).to.eql('2026-12-01');",
+                "});"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "bd8acd18-1dc1-42ae-929e-ceda06d47f59",
+        "name": "04 Update created task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks",
+              "{{task_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"title\":\"SQE API Task Updated\",\"deadline\":\"2026-12-02\",\"completed\":true}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "7690b35a-8360-4a0b-9b71-256c863b30f7",
+              "type": "text/javascript",
+              "exec": [
+                "const capturedId = pm.collectionVariables.get('task_id');",
+                "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                "    !Number.isSafeInteger(Number(capturedId))) {",
+                "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                "  console.error(reason);",
+                "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                "  pm.execution.skipRequest();",
+                "} else {",
+                "  pm.variables.set('task_id', capturedId);",
+                "}"
+              ]
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "12d27c5b-503d-4860-a261-10f6085b8bc9",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 and changed fields persist', function () {",
+                "  pm.response.to.have.status(200);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                "  const t = pm.response.json();",
+                "function taskShape(t) {",
+                "  pm.expect(t).to.be.an('object');",
+                "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                "  pm.expect(t.id).to.be.a('number');",
+                "  pm.expect(t.title).to.be.a('string');",
+                "  pm.expect(t.completed).to.be.a('boolean');",
+                "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                "}",
+                "  taskShape(t);",
+                "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+                "  pm.expect(t.title).to.eql('SQE API Task Updated');",
+                "  pm.expect(t.deadline).to.eql('2026-12-02');",
+                "  pm.expect(t.completed).to.eql(true);",
+                "});"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "257f0860-fff2-407e-80c6-39b2c59092e4",
+        "name": "04a Read back updated task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks",
+              "{{task_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "e251c7be-6eba-4b46-a7ef-c9cb339fe02a",
+              "type": "text/javascript",
+              "exec": [
+                "const capturedId = pm.collectionVariables.get('task_id');",
+                "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                "    !Number.isSafeInteger(Number(capturedId))) {",
+                "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                "  console.error(reason);",
+                "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                "  pm.execution.skipRequest();",
+                "} else {",
+                "  pm.variables.set('task_id', capturedId);",
+                "}"
+              ]
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "413476d7-6c33-438b-aa07-22d9fc673b6b",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 and updated fields persisted on independent GET', function () {",
+                "  pm.response.to.have.status(200);",
+                "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                "  const t = pm.response.json();",
+                "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+                "  pm.expect(t.title).to.eql('SQE API Task Updated');",
+                "  pm.expect(t.deadline).to.eql('2026-12-02');",
+                "  pm.expect(t.completed).to.eql(true);",
+                "});"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "880a4441-d67b-4aed-b4eb-1d1481ed510c",
+        "name": "05 Delete created task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks",
+              "{{task_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "b2f6b071-bcf5-4adf-ac9b-683bb83f80a9",
+              "type": "text/javascript",
+              "exec": [
+                "const capturedId = pm.collectionVariables.get('task_id');",
+                "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                "    !Number.isSafeInteger(Number(capturedId))) {",
+                "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                "  console.error(reason);",
+                "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                "  pm.execution.skipRequest();",
+                "} else {",
+                "  pm.variables.set('task_id', capturedId);",
+                "}"
+              ]
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "8e4a6e54-1d19-4c94-8597-252b5d7ccc0b",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('204 with empty response body', function () {",
+                "  pm.response.to.have.status(204);",
+                "  pm.expect(pm.response.text()).to.eql('');",
+                "});"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "de924537-5ef2-4d55-a62b-c120c562f5a2",
+        "name": "06 Retrieve deleted task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks",
+              "{{task_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "64035e3a-54ae-40b9-80fb-4b62df581c64",
+              "type": "text/javascript",
+              "exec": [
+                "const capturedId = pm.collectionVariables.get('task_id');",
+                "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                "    !Number.isSafeInteger(Number(capturedId))) {",
+                "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                "  console.error(reason);",
+                "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                "  pm.execution.skipRequest();",
+                "} else {",
+                "  pm.variables.set('task_id', capturedId);",
+                "}"
+              ]
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "4b513b05-1523-43b8-b930-ddbdf5011637",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('404 HTML error for deleted task', function () {",
+                "  pm.response.to.have.status(404);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                "  pm.expect(pm.response.text()).to.include('Not Found');",
+                "});"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "91d3aa1f-ab2f-446b-9cfc-7d598be72788",
+        "name": "07 Create without title",
+        "request": {
+          "url": {
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"deadline\":\"2026-12-01\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "42a1d2d5-22f8-43b2-be89-92cf00488522",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400 HTML error for missing title', function () {",
+                "  pm.response.to.have.status(400);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                "  pm.expect(pm.response.text()).to.include('Missing field: title');",
+                "});"
+              ],
+              "_lastExecutionId": "60595ac7-e18a-4cfc-8e7d-97d653a4d5d5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "bbaf8610-12f8-43c9-af8e-7f13b6eb65ba",
+        "name": "08 Create with invalid deadline",
+        "request": {
+          "url": {
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"title\":\"Invalid deadline task\",\"deadline\":\"not-a-date\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "ca8af149-b91b-467f-9ec7-cae3dc7e1e8c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400 HTML error for invalid deadline', function () {",
+                "  pm.response.to.have.status(400);",
+                "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                "  pm.expect(pm.response.text()).to.include('Invalid date format for deadline');",
+                "});"
+              ],
+              "_lastExecutionId": "3f539ea6-aa4b-427b-a953-63fc4a909dfd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7e16fc8f-7c25-48fe-959b-325dcc5e96f1",
+        "name": "09 Verify list unchanged after rejected creations",
+        "request": {
+          "url": {
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4c062e66-7145-4f36-9042-8a10d64ef870",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 and rejected creations left baseline IDs unchanged', function () {",
+                "  pm.response.to.have.status(200);",
+                "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                "  const rows = pm.response.json();",
+                "  pm.expect(rows).to.be.an('array');",
+                "  const baseline = pm.collectionVariables.get('baseline_ids');",
+                "  pm.expect(baseline, 'initial list must have been validated').to.be.a('string');",
+                "  pm.expect(rows.map(t => t.id).sort((a, b) => a - b)).to.eql(JSON.parse(baseline));",
+                "});"
+              ],
+              "_lastExecutionId": "d82beea2-204b-4702-a8f7-dcf4a1955f56"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:5000",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "1",
+        "key": "task_id"
+      }
+    ],
+    "info": {
+      "_postman_id": "bddc1e47-4d35-4a6e-a92d-f2a48acbe3cd",
+      "name": "Task Manager API Testing",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Task 5. Run in listed order against the isolated local Flask app at commit 83d90a8. The original eight-request Newman run is preserved separately. This expanded collection fails closed if task creation does not validate.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "b89ad07e-0046-4c23-b480-082182b94eee",
+    "values": []
+  },
+  "globals": {
+    "id": "601dbbe9-91d4-491b-b7d1-b2ca9f28e635",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 7,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 5,
+        "pending": 0,
+        "failed": 1
+      },
+      "testScripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 14.6,
+      "responseMin": 6,
+      "responseMax": 44,
+      "responseSd": 14.718695594379279,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1795964985717,
+      "completed": 1795964986219
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 10,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "108dc62b-9305-40e5-86b3-acd3082836b5",
+          "httpRequestId": "5f524feb-ac6e-40d1-a912-5daab0c2eb51"
+        },
+        "item": {
+          "id": "1a32ec03-fa13-441f-9a0c-1321f55df138",
+          "name": "01 List tasks",
+          "request": {
+            "url": {
+              "path": [
+                "tasks"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "8b3682e9-5335-43cd-877c-64f2b8542f2d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('task_id');",
+                  "pm.variables.set('task_id', '');",
+                  "pm.collectionVariables.unset('baseline_ids');"
+                ],
+                "_lastExecutionId": "4a864367-2288-40c1-9e82-fa9e5339e528"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "c1eed62d-8258-444c-bbdd-d28ef7eabe19",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 and JSON task array', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "  const rows = pm.response.json();",
+                  "  pm.expect(rows).to.be.an('array');",
+                  "function taskShape(t) {",
+                  "  pm.expect(t).to.be.an('object');",
+                  "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                  "  pm.expect(t.id).to.be.a('number');",
+                  "  pm.expect(t.title).to.be.a('string');",
+                  "  pm.expect(t.completed).to.be.a('boolean');",
+                  "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                  "}",
+                  "  rows.forEach(taskShape);",
+                  "  pm.collectionVariables.set('baseline_ids', JSON.stringify(rows.map(t => t.id).sort((a, b) => a - b)));",
+                  "});"
+                ],
+                "_lastExecutionId": "b947725f-5430-48cc-9082-70c4504f1716"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e4edaa39-6368-416c-83f2-649f60822cf8",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "90cb96d6-cdb8-48e2-8f6d-6cdf4a463917",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/2.2.2 Python/3.11.9"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 15:09:45 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "83"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              99,
+              111,
+              109,
+              112,
+              108,
+              101,
+              116,
+              101,
+              100,
+              34,
+              58,
+              102,
+              97,
+              108,
+              115,
+              101,
+              44,
+              34,
+              100,
+              101,
+              97,
+              100,
+              108,
+              105,
+              110,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              116,
+              101,
+              99,
+              116,
+              101,
+              100,
+              32,
+              115,
+              116,
+              97,
+              108,
+              101,
+              45,
+              73,
+              68,
+              32,
+              115,
+              101,
+              110,
+              116,
+              105,
+              110,
+              101,
+              108,
+              34,
+              125,
+              93,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 44,
+          "responseSize": 83
+        },
+        "id": "1a32ec03-fa13-441f-9a0c-1321f55df138",
+        "assertions": [
+          {
+            "assertion": "200 and JSON task array",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "cf4091ed-1121-4e9b-9030-6e495cbff53f",
+          "length": 10,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "a80cc1f1-6063-4951-87ba-beab70e9b82f"
+        },
+        "item": {
+          "id": "a580dbf7-d4b5-4de0-b7be-26dd0c6814a3",
+          "name": "02 Create valid task",
+          "request": {
+            "url": {
+              "path": [
+                "tasks"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"deadline\":\"2026-12-01\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "ecf53b28-1abd-422c-9ad8-49e9fef2cf4f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('task_id');",
+                  "pm.variables.set('task_id', '');"
+                ],
+                "_lastExecutionId": "6d1e159d-2bab-43aa-90a2-42e8b1516f89"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "de9309fa-ab4c-4089-a689-ea523a8fc8a4",
+                "type": "text/javascript",
+                "exec": [
+                  "let validatedId = null;",
+                  "pm.test('201 and created task fields', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "  const t = pm.response.json();",
+                  "function taskShape(t) {",
+                  "  pm.expect(t).to.be.an('object');",
+                  "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                  "  pm.expect(t.id).to.be.a('number');",
+                  "  pm.expect(t.title).to.be.a('string');",
+                  "  pm.expect(t.completed).to.be.a('boolean');",
+                  "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                  "}",
+                  "  taskShape(t);",
+                  "  pm.expect(t.title).to.eql('SQE API Task');",
+                  "  pm.expect(t.deadline).to.eql('2026-12-01');",
+                  "  pm.expect(t.completed).to.eql(false);",
+                  "  pm.expect(Number.isSafeInteger(t.id) && t.id > 0, 'created ID must be a positive safe integer').to.eql(true);",
+                  "  validatedId = t.id;",
+                  "});",
+                  "if (validatedId === null) {",
+                  "  pm.collectionVariables.unset('task_id');",
+                  "  pm.variables.set('task_id', '');",
+                  "  console.error('Creation failed validation; skipping task-specific GET, PUT and DELETE requests.');",
+                  "  pm.execution.setNextRequest('07 Create without title');",
+                  "} else {",
+                  "  pm.collectionVariables.set('task_id', String(validatedId));",
+                  "  pm.variables.set('task_id', String(validatedId));",
+                  "}"
+                ],
+                "_lastExecutionId": "d8677c61-9199-4e61-baec-7e516d5a188c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c213c651-5880-4d2d-ab98-1162c4282dcb",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "25",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"deadline\":\"2026-12-01\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "eded1cd2-aeca-45d0-ab97-98073b4277b2",
+          "status": "BAD REQUEST",
+          "code": 400,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/2.2.2 Python/3.11.9"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 15:09:45 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "111"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              60,
+              33,
+              100,
+              111,
+              99,
+              116,
+              121,
+              112,
+              101,
+              32,
+              104,
+              116,
+              109,
+              108,
+              62,
+              10,
+              60,
+              104,
+              116,
+              109,
+              108,
+              32,
+              108,
+              97,
+              110,
+              103,
+              61,
+              101,
+              110,
+              62,
+              10,
+              60,
+              116,
+              105,
+              116,
+              108,
+              101,
+              62,
+              52,
+              48,
+              48,
+              32,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              60,
+              47,
+              116,
+              105,
+              116,
+              108,
+              101,
+              62,
+              10,
+              60,
+              104,
+              49,
+              62,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              60,
+              47,
+              104,
+              49,
+              62,
+              10,
+              60,
+              112,
+              62,
+              77,
+              105,
+              115,
+              115,
+              105,
+              110,
+              103,
+              32,
+              102,
+              105,
+              101,
+              108,
+              100,
+              58,
+              32,
+              116,
+              105,
+              116,
+              108,
+              101,
+              60,
+              47,
+              112,
+              62,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 111
+        },
+        "id": "a580dbf7-d4b5-4de0-b7be-26dd0c6814a3",
+        "assertions": [
+          {
+            "assertion": "201 and created task fields",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "201 and created task fields",
+              "message": "expected response to have status code 201 but got 400",
+              "stack": "AssertionError: expected response to have status code 201 but got 400\n   at Object.eval sandbox-script.js:1:2)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "1ca656f4-acca-4ca3-a986-c0ac8b696c4f",
+          "length": 10,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "8f7b1341-ce8b-4ab3-8efd-a66b36f47368"
+        },
+        "item": {
+          "id": "91d3aa1f-ab2f-446b-9cfc-7d598be72788",
+          "name": "07 Create without title",
+          "request": {
+            "url": {
+              "path": [
+                "tasks"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"deadline\":\"2026-12-01\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "42a1d2d5-22f8-43b2-be89-92cf00488522",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 HTML error for missing title', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                  "  pm.expect(pm.response.text()).to.include('Missing field: title');",
+                  "});"
+                ],
+                "_lastExecutionId": "60595ac7-e18a-4cfc-8e7d-97d653a4d5d5"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a5b095fc-8e72-484a-8d1e-4c1abe3a7242",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "25",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"deadline\":\"2026-12-01\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "69afefbc-d562-4c4e-9e8d-0ffbd5ca7633",
+          "status": "BAD REQUEST",
+          "code": 400,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/2.2.2 Python/3.11.9"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 15:09:46 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "111"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              60,
+              33,
+              100,
+              111,
+              99,
+              116,
+              121,
+              112,
+              101,
+              32,
+              104,
+              116,
+              109,
+              108,
+              62,
+              10,
+              60,
+              104,
+              116,
+              109,
+              108,
+              32,
+              108,
+              97,
+              110,
+              103,
+              61,
+              101,
+              110,
+              62,
+              10,
+              60,
+              116,
+              105,
+              116,
+              108,
+              101,
+              62,
+              52,
+              48,
+              48,
+              32,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              60,
+              47,
+              116,
+              105,
+              116,
+              108,
+              101,
+              62,
+              10,
+              60,
+              104,
+              49,
+              62,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              60,
+              47,
+              104,
+              49,
+              62,
+              10,
+              60,
+              112,
+              62,
+              77,
+              105,
+              115,
+              115,
+              105,
+              110,
+              103,
+              32,
+              102,
+              105,
+              101,
+              108,
+              100,
+              58,
+              32,
+              116,
+              105,
+              116,
+              108,
+              101,
+              60,
+              47,
+              112,
+              62,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 111
+        },
+        "id": "91d3aa1f-ab2f-446b-9cfc-7d598be72788",
+        "assertions": [
+          {
+            "assertion": "400 HTML error for missing title",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e152c244-f874-4c14-b1cf-0e3b4ab849bb",
+          "length": 10,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "ea43a8b5-3979-4915-96d2-247b4b6f8ccd"
+        },
+        "item": {
+          "id": "bbaf8610-12f8-43c9-af8e-7f13b6eb65ba",
+          "name": "08 Create with invalid deadline",
+          "request": {
+            "url": {
+              "path": [
+                "tasks"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Invalid deadline task\",\"deadline\":\"not-a-date\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ca8af149-b91b-467f-9ec7-cae3dc7e1e8c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 HTML error for invalid deadline', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                  "  pm.expect(pm.response.text()).to.include('Invalid date format for deadline');",
+                  "});"
+                ],
+                "_lastExecutionId": "3f539ea6-aa4b-427b-a953-63fc4a909dfd"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2b63b393-8e1b-4b8e-b0fc-60c07d94fc95",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "57",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"title\":\"Invalid deadline task\",\"deadline\":\"not-a-date\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "464c17c9-90a7-43a7-959f-b659ac6bf100",
+          "status": "BAD REQUEST",
+          "code": 400,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/2.2.2 Python/3.11.9"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 15:09:46 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "144"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              60,
+              33,
+              100,
+              111,
+              99,
+              116,
+              121,
+              112,
+              101,
+              32,
+              104,
+              116,
+              109,
+              108,
+              62,
+              10,
+              60,
+              104,
+              116,
+              109,
+              108,
+              32,
+              108,
+              97,
+              110,
+              103,
+              61,
+              101,
+              110,
+              62,
+              10,
+              60,
+              116,
+              105,
+              116,
+              108,
+              101,
+              62,
+              52,
+              48,
+              48,
+              32,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              60,
+              47,
+              116,
+              105,
+              116,
+              108,
+              101,
+              62,
+              10,
+              60,
+              104,
+              49,
+              62,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              60,
+              47,
+              104,
+              49,
+              62,
+              10,
+              60,
+              112,
+              62,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              100,
+              97,
+              116,
+              101,
+              32,
+              102,
+              111,
+              114,
+              109,
+              97,
+              116,
+              32,
+              102,
+              111,
+              114,
+              32,
+              100,
+              101,
+              97,
+              100,
+              108,
+              105,
+              110,
+              101,
+              59,
+              32,
+              101,
+              120,
+              112,
+              101,
+              99,
+              116,
+              101,
+              100,
+              32,
+              89,
+              89,
+              89,
+              89,
+              45,
+              77,
+              77,
+              45,
+              68,
+              68,
+              60,
+              47,
+              112,
+              62,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 144
+        },
+        "id": "bbaf8610-12f8-43c9-af8e-7f13b6eb65ba",
+        "assertions": [
+          {
+            "assertion": "400 HTML error for invalid deadline",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "53a0b57d-c5a5-4082-9c1a-7578032241f1",
+          "length": 10,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "93fa2a34-4fec-451b-81ae-a03db5c52553"
+        },
+        "item": {
+          "id": "7e16fc8f-7c25-48fe-959b-325dcc5e96f1",
+          "name": "09 Verify list unchanged after rejected creations",
+          "request": {
+            "url": {
+              "path": [
+                "tasks"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4c062e66-7145-4f36-9042-8a10d64ef870",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 and rejected creations left baseline IDs unchanged', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "  const rows = pm.response.json();",
+                  "  pm.expect(rows).to.be.an('array');",
+                  "  const baseline = pm.collectionVariables.get('baseline_ids');",
+                  "  pm.expect(baseline, 'initial list must have been validated').to.be.a('string');",
+                  "  pm.expect(rows.map(t => t.id).sort((a, b) => a - b)).to.eql(JSON.parse(baseline));",
+                  "});"
+                ],
+                "_lastExecutionId": "d82beea2-204b-4702-a8f7-dcf4a1955f56"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "tasks"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d6fa157c-3612-4718-affc-1ecdc8434cc1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "cdd02fb2-a283-4640-9e93-475e42595484",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/2.2.2 Python/3.11.9"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 29 Nov 2026 15:09:46 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "83"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              99,
+              111,
+              109,
+              112,
+              108,
+              101,
+              116,
+              101,
+              100,
+              34,
+              58,
+              102,
+              97,
+              108,
+              115,
+              101,
+              44,
+              34,
+              100,
+              101,
+              97,
+              100,
+              108,
+              105,
+              110,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              116,
+              101,
+              99,
+              116,
+              101,
+              100,
+              32,
+              115,
+              116,
+              97,
+              108,
+              101,
+              45,
+              73,
+              68,
+              32,
+              115,
+              101,
+              110,
+              116,
+              105,
+              110,
+              101,
+              108,
+              34,
+              125,
+              93,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 83
+        },
+        "id": "7e16fc8f-7c25-48fe-959b-325dcc5e96f1",
+        "assertions": [
+          {
+            "assertion": "200 and rejected creations left baseline IDs unchanged",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 532
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "201 and created task fields",
+          "message": "expected response to have status code 201 but got 400",
+          "stack": "AssertionError: expected response to have status code 201 but got 400\n   at Object.eval sandbox-script.js:1:2)",
+          "checksum": "c8330d09a490dc7b219455a0bfb32368",
+          "id": "540d73ea-a4e7-4341-87e9-3f32d446c945",
+          "timestamp": 1795964985930,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 2,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "a580dbf7-d4b5-4de0-b7be-26dd0c6814a3",
+          "name": "02 Create valid task",
+          "request": {
+            "url": {
+              "path": [
+                "tasks"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"deadline\":\"2026-12-01\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "ecf53b28-1abd-422c-9ad8-49e9fef2cf4f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('task_id');",
+                  "pm.variables.set('task_id', '');"
+                ],
+                "_lastExecutionId": "6d1e159d-2bab-43aa-90a2-42e8b1516f89"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "de9309fa-ab4c-4089-a689-ea523a8fc8a4",
+                "type": "text/javascript",
+                "exec": [
+                  "let validatedId = null;",
+                  "pm.test('201 and created task fields', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "  const t = pm.response.json();",
+                  "function taskShape(t) {",
+                  "  pm.expect(t).to.be.an('object');",
+                  "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                  "  pm.expect(t.id).to.be.a('number');",
+                  "  pm.expect(t.title).to.be.a('string');",
+                  "  pm.expect(t.completed).to.be.a('boolean');",
+                  "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                  "}",
+                  "  taskShape(t);",
+                  "  pm.expect(t.title).to.eql('SQE API Task');",
+                  "  pm.expect(t.deadline).to.eql('2026-12-01');",
+                  "  pm.expect(t.completed).to.eql(false);",
+                  "  pm.expect(Number.isSafeInteger(t.id) && t.id > 0, 'created ID must be a positive safe integer').to.eql(true);",
+                  "  validatedId = t.id;",
+                  "});",
+                  "if (validatedId === null) {",
+                  "  pm.collectionVariables.unset('task_id');",
+                  "  pm.variables.set('task_id', '');",
+                  "  console.error('Creation failed validation; skipping task-specific GET, PUT and DELETE requests.');",
+                  "  pm.execution.setNextRequest('07 Create without title');",
+                  "} else {",
+                  "  pm.collectionVariables.set('task_id', String(validatedId));",
+                  "  pm.variables.set('task_id', String(validatedId));",
+                  "}"
+                ],
+                "_lastExecutionId": "d8677c61-9199-4e61-baec-7e516d5a188c"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "1a32ec03-fa13-441f-9a0c-1321f55df138",
+              "name": "01 List tasks",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "8b3682e9-5335-43cd-877c-64f2b8542f2d",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset('task_id');",
+                      "pm.variables.set('task_id', '');",
+                      "pm.collectionVariables.unset('baseline_ids');"
+                    ],
+                    "_lastExecutionId": "4a864367-2288-40c1-9e82-fa9e5339e528"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "c1eed62d-8258-444c-bbdd-d28ef7eabe19",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('200 and JSON task array', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                      "  const rows = pm.response.json();",
+                      "  pm.expect(rows).to.be.an('array');",
+                      "function taskShape(t) {",
+                      "  pm.expect(t).to.be.an('object');",
+                      "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                      "  pm.expect(t.id).to.be.a('number');",
+                      "  pm.expect(t.title).to.be.a('string');",
+                      "  pm.expect(t.completed).to.be.a('boolean');",
+                      "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                      "}",
+                      "  rows.forEach(taskShape);",
+                      "  pm.collectionVariables.set('baseline_ids', JSON.stringify(rows.map(t => t.id).sort((a, b) => a - b)));",
+                      "});"
+                    ],
+                    "_lastExecutionId": "b947725f-5430-48cc-9082-70c4504f1716"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "a580dbf7-d4b5-4de0-b7be-26dd0c6814a3",
+              "name": "02 Create valid task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"deadline\":\"2026-12-01\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "ecf53b28-1abd-422c-9ad8-49e9fef2cf4f",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset('task_id');",
+                      "pm.variables.set('task_id', '');"
+                    ],
+                    "_lastExecutionId": "6d1e159d-2bab-43aa-90a2-42e8b1516f89"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "de9309fa-ab4c-4089-a689-ea523a8fc8a4",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let validatedId = null;",
+                      "pm.test('201 and created task fields', function () {",
+                      "  pm.response.to.have.status(201);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                      "  const t = pm.response.json();",
+                      "function taskShape(t) {",
+                      "  pm.expect(t).to.be.an('object');",
+                      "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                      "  pm.expect(t.id).to.be.a('number');",
+                      "  pm.expect(t.title).to.be.a('string');",
+                      "  pm.expect(t.completed).to.be.a('boolean');",
+                      "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                      "}",
+                      "  taskShape(t);",
+                      "  pm.expect(t.title).to.eql('SQE API Task');",
+                      "  pm.expect(t.deadline).to.eql('2026-12-01');",
+                      "  pm.expect(t.completed).to.eql(false);",
+                      "  pm.expect(Number.isSafeInteger(t.id) && t.id > 0, 'created ID must be a positive safe integer').to.eql(true);",
+                      "  validatedId = t.id;",
+                      "});",
+                      "if (validatedId === null) {",
+                      "  pm.collectionVariables.unset('task_id');",
+                      "  pm.variables.set('task_id', '');",
+                      "  console.error('Creation failed validation; skipping task-specific GET, PUT and DELETE requests.');",
+                      "  pm.execution.setNextRequest('07 Create without title');",
+                      "} else {",
+                      "  pm.collectionVariables.set('task_id', String(validatedId));",
+                      "  pm.variables.set('task_id', String(validatedId));",
+                      "}"
+                    ],
+                    "_lastExecutionId": "d8677c61-9199-4e61-baec-7e516d5a188c"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "7e31ab19-572e-4542-bd14-9c82d149714e",
+              "name": "03 Retrieve created task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "cfc16665-3da1-4ffd-9b6d-0ffa777b27d8",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const capturedId = pm.collectionVariables.get('task_id');",
+                      "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                      "    !Number.isSafeInteger(Number(capturedId))) {",
+                      "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                      "  console.error(reason);",
+                      "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                      "  pm.execution.skipRequest();",
+                      "} else {",
+                      "  pm.variables.set('task_id', capturedId);",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "cb43698f-6c30-4372-bbd6-d5ce76767b20",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('200 and captured task is returned', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                      "  const t = pm.response.json();",
+                      "function taskShape(t) {",
+                      "  pm.expect(t).to.be.an('object');",
+                      "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                      "  pm.expect(t.id).to.be.a('number');",
+                      "  pm.expect(t.title).to.be.a('string');",
+                      "  pm.expect(t.completed).to.be.a('boolean');",
+                      "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                      "}",
+                      "  taskShape(t);",
+                      "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+                      "  pm.expect(t.title).to.eql('SQE API Task');",
+                      "  pm.expect(t.deadline).to.eql('2026-12-01');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bd8acd18-1dc1-42ae-929e-ceda06d47f59",
+              "name": "04 Update created task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"SQE API Task Updated\",\"deadline\":\"2026-12-02\",\"completed\":true}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "7690b35a-8360-4a0b-9b71-256c863b30f7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const capturedId = pm.collectionVariables.get('task_id');",
+                      "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                      "    !Number.isSafeInteger(Number(capturedId))) {",
+                      "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                      "  console.error(reason);",
+                      "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                      "  pm.execution.skipRequest();",
+                      "} else {",
+                      "  pm.variables.set('task_id', capturedId);",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "12d27c5b-503d-4860-a261-10f6085b8bc9",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('200 and changed fields persist', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                      "  const t = pm.response.json();",
+                      "function taskShape(t) {",
+                      "  pm.expect(t).to.be.an('object');",
+                      "  pm.expect(t).to.have.all.keys('id', 'title', 'deadline', 'completed');",
+                      "  pm.expect(t.id).to.be.a('number');",
+                      "  pm.expect(t.title).to.be.a('string');",
+                      "  pm.expect(t.completed).to.be.a('boolean');",
+                      "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
+                      "}",
+                      "  taskShape(t);",
+                      "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+                      "  pm.expect(t.title).to.eql('SQE API Task Updated');",
+                      "  pm.expect(t.deadline).to.eql('2026-12-02');",
+                      "  pm.expect(t.completed).to.eql(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "257f0860-fff2-407e-80c6-39b2c59092e4",
+              "name": "04a Read back updated task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "e251c7be-6eba-4b46-a7ef-c9cb339fe02a",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const capturedId = pm.collectionVariables.get('task_id');",
+                      "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                      "    !Number.isSafeInteger(Number(capturedId))) {",
+                      "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                      "  console.error(reason);",
+                      "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                      "  pm.execution.skipRequest();",
+                      "} else {",
+                      "  pm.variables.set('task_id', capturedId);",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "413476d7-6c33-438b-aa07-22d9fc673b6b",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('200 and updated fields persisted on independent GET', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                      "  const t = pm.response.json();",
+                      "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+                      "  pm.expect(t.title).to.eql('SQE API Task Updated');",
+                      "  pm.expect(t.deadline).to.eql('2026-12-02');",
+                      "  pm.expect(t.completed).to.eql(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "880a4441-d67b-4aed-b4eb-1d1481ed510c",
+              "name": "05 Delete created task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "DELETE"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "b2f6b071-bcf5-4adf-ac9b-683bb83f80a9",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const capturedId = pm.collectionVariables.get('task_id');",
+                      "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                      "    !Number.isSafeInteger(Number(capturedId))) {",
+                      "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                      "  console.error(reason);",
+                      "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                      "  pm.execution.skipRequest();",
+                      "} else {",
+                      "  pm.variables.set('task_id', capturedId);",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8e4a6e54-1d19-4c94-8597-252b5d7ccc0b",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('204 with empty response body', function () {",
+                      "  pm.response.to.have.status(204);",
+                      "  pm.expect(pm.response.text()).to.eql('');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "de924537-5ef2-4d55-a62b-c120c562f5a2",
+              "name": "06 Retrieve deleted task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "64035e3a-54ae-40b9-80fb-4b62df581c64",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const capturedId = pm.collectionVariables.get('task_id');",
+                      "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                      "    !Number.isSafeInteger(Number(capturedId))) {",
+                      "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                      "  console.error(reason);",
+                      "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                      "  pm.execution.skipRequest();",
+                      "} else {",
+                      "  pm.variables.set('task_id', capturedId);",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "4b513b05-1523-43b8-b930-ddbdf5011637",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('404 HTML error for deleted task', function () {",
+                      "  pm.response.to.have.status(404);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                      "  pm.expect(pm.response.text()).to.include('Not Found');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "91d3aa1f-ab2f-446b-9cfc-7d598be72788",
+              "name": "07 Create without title",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"deadline\":\"2026-12-01\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "42a1d2d5-22f8-43b2-be89-92cf00488522",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('400 HTML error for missing title', function () {",
+                      "  pm.response.to.have.status(400);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                      "  pm.expect(pm.response.text()).to.include('Missing field: title');",
+                      "});"
+                    ],
+                    "_lastExecutionId": "60595ac7-e18a-4cfc-8e7d-97d653a4d5d5"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bbaf8610-12f8-43c9-af8e-7f13b6eb65ba",
+              "name": "08 Create with invalid deadline",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"Invalid deadline task\",\"deadline\":\"not-a-date\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "ca8af149-b91b-467f-9ec7-cae3dc7e1e8c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('400 HTML error for invalid deadline', function () {",
+                      "  pm.response.to.have.status(400);",
+                      "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
+                      "  pm.expect(pm.response.text()).to.include('Invalid date format for deadline');",
+                      "});"
+                    ],
+                    "_lastExecutionId": "3f539ea6-aa4b-427b-a953-63fc4a909dfd"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "7e16fc8f-7c25-48fe-959b-325dcc5e96f1",
+              "name": "09 Verify list unchanged after rejected creations",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "4c062e66-7145-4f36-9042-8a10d64ef870",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('200 and rejected creations left baseline IDs unchanged', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                      "  const rows = pm.response.json();",
+                      "  pm.expect(rows).to.be.an('array');",
+                      "  const baseline = pm.collectionVariables.get('baseline_ids');",
+                      "  pm.expect(baseline, 'initial list must have been validated').to.be.a('string');",
+                      "  pm.expect(rows.map(t => t.id).sort((a, b) => a - b)).to.eql(JSON.parse(baseline));",
+                      "});"
+                    ],
+                    "_lastExecutionId": "d82beea2-204b-4702-a8f7-dcf4a1955f56"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "http://127.0.0.1:5000",
+              "key": "base_url"
+            },
+            {
+              "type": "any",
+              "value": "1",
+              "key": "task_id"
+            }
+          ],
+          "info": {
+            "_postman_id": "bddc1e47-4d35-4a6e-a92d-f2a48acbe3cd",
+            "name": "Task Manager API Testing",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Task 5. Run in listed order against the isolated local Flask app at commit 83d90a8. The original eight-request Newman run is preserved separately. This expanded collection fails closed if task creation does not validate.",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "ref": "cf4091ed-1121-4e9b-9030-6e495cbff53f",
+          "length": 10,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "a80cc1f1-6063-4951-87ba-beab70e9b82f",
+          "scriptId": "de9309fa-ab4c-4089-a689-ea523a8fc8a4",
+          "execution": "d8677c61-9199-4e61-baec-7e516d5a188c"
+        }
+      }
+    ],
+    "error": null
+  }
+}

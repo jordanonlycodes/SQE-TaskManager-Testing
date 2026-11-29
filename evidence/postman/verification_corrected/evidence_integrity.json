@@ -1,0 +1,100 @@
+{
+  "baseline_testing_commit": "f73d57337f47b96a00269eb4d4384cebc8e35f90",
+  "original_evidence_file_count": 16,
+  "original_evidence_hashes": {
+    "evidence/jmeter/exploratory_unpaced/jmeter_20_users.log": {
+      "baseline_sha256": "2eae016905ec6e1f8573a3503b879e15282c0415468a27f574f0803e1f27b56c",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/exploratory_unpaced/jmeter_5_users.log": {
+      "baseline_sha256": "5272697e3acfa467a7e3cb9139971218769f8f60050734a514300ec287883641",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/exploratory_unpaced/report_20_users.zip": {
+      "baseline_sha256": "e01d8242859f2eb4fa13eb0071b3c911d2dca6fa0d6486a7c9df8d750e38e3ba",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/exploratory_unpaced/report_5_users.zip": {
+      "baseline_sha256": "4e81cbb5d65938db7d89954a0b8143916818774081ecbd1f12843b60bbc4ddf6",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/exploratory_unpaced/results_20_users.jtl": {
+      "baseline_sha256": "47a22af1ef207cee853240f4b427936961595f910328fe164bd5d6751c16b58b",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/exploratory_unpaced/results_5_users.jtl": {
+      "baseline_sha256": "13f6ca79c120a7be7d9e14259ee25f27b39e7ade9b25ea6cad98fa52624096c2",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/jmeter_20_users.log": {
+      "baseline_sha256": "ea4c558d2709bdc4003cb70636d219d722dcc3599a98811380a534afaedd89fd",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/jmeter_5_users.log": {
+      "baseline_sha256": "d6e0dc386955cf7e88775d05f2e7b85f4ccd59838d652d78edea04c8f1509c72",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/performance_comparison.md": {
+      "baseline_sha256": "eabcb36c41fbabdc90cf6829c3a11a7457cc8d7f25d76739232445e0e0438399",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/report_20_users.zip": {
+      "baseline_sha256": "f05a8cefac7f9a657d38da65a7dca28495893dde531f62299d69a64a1d3f4b22",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/report_5_users.zip": {
+      "baseline_sha256": "1e89ec972313488581577d1c73bb2799e3a319d8a5b8fb57cc181a48db81d5d8",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/results_20_users.jtl": {
+      "baseline_sha256": "ecdab761c69639d5f680d14be2b06c5e71a3b3638653481672434c3093101117",
+      "matches_working_copy": true
+    },
+    "evidence/jmeter/results_5_users.jtl": {
+      "baseline_sha256": "57bbae47d584b41b6731df302ae5382d3d27a0abe1bc6146c59e7d3a3b20e612",
+      "matches_working_copy": true
+    },
+    "evidence/postman/deadline_clear_reproduction.json": {
+      "baseline_sha256": "defbce3c7f8b678874b8304d49dadbaa8d1fc12927d5a3169db4ea5221e052d8",
+      "matches_working_copy": true
+    },
+    "evidence/postman/newman-console.txt": {
+      "baseline_sha256": "4cccc862ad9bd29e7cd9ba3afbdcbd61f56e30c6c26328617af881baf92677d5",
+      "matches_working_copy": true
+    },
+    "evidence/postman/newman-results.json": {
+      "baseline_sha256": "c4cc76150ee3cf95410d11e44f372d368e8382e4220008d76218ddb26197f930",
+      "matches_working_copy": true
+    }
+  },
+  "corrected_final_jtl_metrics": {
+    "5": {
+      "samples": 100,
+      "mean_ms": 21.23,
+      "p95_nearest_rank_ms": 31,
+      "throughput_per_second": 9.5639,
+      "max_active_threads": 5,
+      "failed_samples": 0
+    },
+    "20": {
+      "samples": 400,
+      "mean_ms": 22.82,
+      "p95_nearest_rank_ms": 38,
+      "throughput_per_second": 35.4925,
+      "max_active_threads": 20,
+      "failed_samples": 0
+    }
+  },
+  "original_application": {
+    "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+    "working_tree_clean": true,
+    "database_present_in_original_checkout": false,
+    "tracked_source_sha256": {
+      "app.py": "d29d6b5fbe7c3616a20469d5c01a01f072e1f797cfe2474b3b87dd3a7c762c1d",
+      "database.py": "f496dd3292220f98e65692ddba9fce5a0631b45c8e7ce6cc66df05f0a00a31a6",
+      "models.py": "ba70e81c35381bfd6a95cfd99916c22711bb0c97310842080ef6070b313cbe5a",
+      "routes.py": "64da478d14284f2d5e5a11ea25ddc8eae2fd90b7a9aa09d3b7679ad48635c495",
+      "services.py": "8a36a803e62093e557e089d216918e175163519c32888a50e970d6be25667f33"
+    }
+  }
+}

@@ -11,7 +11,7 @@ The official assignment requires at least four API requests, one negative case, 
 
 The pinned source defines GET/POST at `/tasks` and GET/PUT/DELETE at `/tasks/<int:task_id>`. Successful list and task responses are JSON. A task has numeric `id`, string `title`, nullable ISO-date `deadline`, and boolean `completed`. POST requires a title. An invalid deadline triggers HTTP 400. Missing tasks trigger HTTP 404. The live negative requests confirmed that Flask returns HTML error pages.
 
-PUT with `"deadline": null` returned HTTP 200 but retained the existing deadline. The source explains why: `update_task` assigns a deadline only when its value is not `None`. This is a reproduced behavior and a **potential defect** if callers are expected to be able to clear an optional deadline; that expectation is not explicit in the API contract. See `evidence/postman/deadline_clear_reproduction.json`.
+PUT with `"deadline": null` returned HTTP 200 but retained the existing deadline. The source explains why: `update_task` assigns a deadline only when its value is not `None`. This separately captured API result [corroborates the team's BUG-005](evidence/defects/BUG-005.md); it is **not a sixth defect**. Deadline editing is documented, but the policy that explicit null must clear an optional deadline is inferred and needs team confirmation. See [Ahmad's original reproduction](evidence/postman/deadline_clear_reproduction.json).
 
 ## Phase 1: environment and setup
 
@@ -23,33 +23,34 @@ Python 3.11.9 and the pinned requirements were installed. The sandbox blocked SQ
 
 JMeter needed unrestricted local execution for Java's Windows preferences registry and a local non-GUI Log4j configuration. Initial unpaced runs completed, but their JTL files showed only 1 and 2 active threads at once because the fast requests finished during ramp-up. Those genuine first runs are retained under `evidence/jmeter/exploratory_unpaced/` and excluded from the final comparison. A 350 ms constant timer was then added to the shared plan, and both configurations were rerun. The local Log4j workaround is not part of the test plan and does not change its HTTP workload.
 
-### Start the original application on Windows
+### Windows: start the application with a disposable database
 
-Use PowerShell in a location with network access and Python 3.11 installed. Keep the application and testing repository in separate folders:
-
-```powershell
-git clone https://github.com/BinaryNectar/task-manager.git original-task-manager
-cd original-task-manager
-git checkout 83d90a8b6bf970a93028e56f1dbe66926bbbeab0
-git rev-parse HEAD
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
-```
-
-Verify `http://127.0.0.1:5000/tasks` returns a JSON array. Keep this server terminal open during Postman execution. For performance testing, stop it, remove the **local** `tasks.db` while the server is stopped to fix an empty dataset, and restart using the same application without the debug reloader:
+Use **two PowerShell windows**. In window A, change to the *testing repository* root. Set `$appRoot` to the existing original application checkout; keep it separate. Do not run the app or create a virtual environment inside that checkout. The helper [run_isolated_app.py](tests/postman/run_isolated_app.py) creates a unique disposable working directory, changes the server process to it **before importing** the original app by absolute path, and disables bytecode writes to the original checkout. The app's `sqlite:///tasks.db` URL therefore selects the disposable directory, not the original application's database. The helper reads `PRAGMA database_list` and refuses to serve unless the resolved database is exactly the new directory's `tasks.db`.
 
 ```powershell
-Remove-Item -LiteralPath .\tasks.db -ErrorAction SilentlyContinue
-.\.venv\Scripts\python.exe -c "from app import create_app; create_app().run(host='127.0.0.1', port=5000, debug=False, threaded=True)"
+# Window A: from the testing repository root
+$teamRoot = (Resolve-Path -LiteralPath .).Path
+$appRoot = (Resolve-Path -LiteralPath 'C:\path\to\original-task-manager').Path
+if ((git -C $appRoot rev-parse HEAD) -ne '83d90a8b6bf970a93028e56f1dbe66926bbbeab0') { throw 'Wrong original application commit' }
+$venv = Join-Path $env:TEMP 'sqe-python311-venv'
+py -3.11 -m venv $venv
+$python = Join-Path $venv 'Scripts\python.exe'
+& $python -m pip install -r (Join-Path $appRoot 'requirements.txt')
+New-Item -ItemType Directory -Path (Join-Path $teamRoot 'rerun\postman') -Force | Out-Null
+$stopFile = Join-Path $env:TEMP ('sqe-taskmanager-stop-' + [guid]::NewGuid().ToString() + '.signal')
+Write-Host "STOP_FILE=$stopFile"
+& $python (Join-Path $teamRoot 'tests\postman\run_isolated_app.py') --app-root $appRoot --record (Join-Path $teamRoot 'rerun\postman\isolated_server.json') --stop-file $stopFile
 ```
 
-The expected empty dataset is `[]`. Do not run the repository's pytest suite concurrently: its fixture drops and recreates database tables.
+Confirm the printed `RESOLVED_SQLITE_DATABASE` is in the printed `ISOLATED_WORK_DIR` and `GET http://127.0.0.1:5000/tasks` returns `[]`. Keep window A open while running Newman in window B. After testing, copy the displayed `STOP_FILE` path into window B and run `Set-Content -LiteralPath 'C:\actual\STOP_FILE.signal' -Value stop`. The server stops first; the helper then disposes its engine and removes **only its verified temporary directory**, printing `DISPOSABLE_WORK_DIR_REMOVED=True` and recording that result. Remove the stop-signal file after confirming shutdown. A normal Ctrl+C may also shut down cleanly, but some terminal hosts terminate the process abruptly; use the stop file when a recorded cleanup result matters. If the process is forcibly killed, do not blindly delete any `tasks.db`: first verify that port 5000 is no longer served by that process and that the recorded resolved database is inside the exact disposable directory. Never delete or reset the original checkout's database.
+
+For the performance test, stop the Postman server first, then start the same helper again with a **new** `--record` path under `rerun\jmeter`. Its newly created database gives the fixed empty dataset. Do not run upstream pytest concurrently: its fixture drops and recreates tables in its own current working directory.
+
+The project lead's [Arch Linux/uv environment](docs/test-environment.md) used Python 3.11.18 and an isolated `/tmp` working directory. The commands above are for Ahmad's Windows/Python 3.11.9 environment; do not substitute the lead's `.venv311` or manual-evidence database path.
 
 ## Phase 2: Postman API testing
 
-Import `tests/postman/TaskManager_API_Testing_Collection.json` into Postman. The collection variable `base_url` defaults to `http://127.0.0.1:5000`; `task_id` is filled from the create response. Run the whole collection **in order**. The create request adds one temporary task; the delete request removes it.
+Import [the collection](tests/postman/TaskManager_API_Testing_Collection.json) into Postman. The collection variable `base_url` defaults to `http://127.0.0.1:5000`. Run the whole collection **in order** against a fresh isolated server. The first request clears any stale `task_id` and records the initial ID list. The create request clears it again, validates a positive integer ID and the response fields, then captures the ID. If creation fails validation, its assertion fails visibly and `pm.execution.setNextRequest` jumps past the task-specific requests. Those requests also have pre-request guards using `pm.execution.skipRequest` if no valid captured ID exists; their guards produce a visible failure rather than a false pass. Before each dependent HTTP request, the validated collection ID is set in the highest-precedence local scope so an older environment variable cannot redirect the URL.
 
 | # | Request | Objective |
 |---|---|---|
@@ -57,14 +58,18 @@ Import `tests/postman/TaskManager_API_Testing_Collection.json` into Postman. The
 | 2 | POST /tasks | Create a valid task, check fields, capture its ID. |
 | 3 | GET /tasks/{id} | Read the captured task and check values. |
 | 4 | PUT /tasks/{id} | Update title, deadline, and completion state. |
+| 4a | GET /tasks/{id} | Independently read back the updated values to confirm persistence. |
 | 5 | DELETE /tasks/{id} | Check HTTP 204 and empty body. |
 | 6 | GET /tasks/{id} | Confirm the deleted task returns 404. |
 | 7 | POST /tasks without title | Check 400 and the missing-title error text. |
 | 8 | POST /tasks with bad deadline | Check 400 and the date-format error text. |
+| 9 | GET /tasks | Check that rejected creations and cleanup left the initial ID list unchanged. |
 
-Assertions check status, content type, response shape, and selected values. Error checks intentionally inspect HTML text instead of parsing JSON. Newman executed all eight requests and eight assertions with zero failures; see `evidence/postman/newman-results.json` and `newman-console.txt`.
+Assertions check status, content type, response shape, and selected values. Error checks intentionally inspect HTML text instead of parsing JSON. The **original accepted run** remains [8 requests, 8 counted assertions, 0 failures](evidence/postman/newman-console.txt), with its [original JSON](evidence/postman/newman-results.json) unchanged. The **expanded verification run** executed 10 requests and 10 counted assertions with 0 failures on a fresh disposable database; see [its console](evidence/postman/verification_corrected/newman-console.txt) and [JSON](evidence/postman/verification_corrected/newman-results.json). The extra requests are the independent update readback and final list comparison; do not relabel the original eight-request evidence as a ten-request run.
 
-Install Newman once with `npm install -g newman`. After starting the app, run from the testing repository root. Use a fresh `rerun/postman` folder so the saved assignment evidence is not overwritten:
+The [controlled failure harness](tests/postman/verify_fail_closed.py) seeded a protected task, preloaded its ID as stale collection state, and changed only a **copy** of the create request to omit the required title. Newman 6.2.3 exited nonzero with the create assertion failed. Its five HTTP executions were list, failed create, the two original negative POSTs, and final list check; none of the task-specific GET, PUT, or DELETE requests executed. The protected task was unchanged and cleaned up afterward. See [safety check](evidence/postman/verification_corrected/controlled_failure_safety_check.json), [console](evidence/postman/verification_corrected/controlled_failure_console.txt), [JSON](evidence/postman/verification_corrected/controlled_failure_results.json), and the [controlled input copy](evidence/postman/verification_corrected/controlled_failure_collection.json). This expected failure is safety evidence, not a failed normal collection run.
+
+Install the pinned runner with `npm install -g newman@6.2.3` and confirm `newman --version` prints `6.2.3`. After starting the isolated app, run from the testing repository root. Use a fresh `rerun/postman` folder so the saved assignment evidence is not overwritten:
 
 ```powershell
 New-Item -ItemType Directory -Path .\rerun\postman -Force | Out-Null
@@ -72,6 +77,8 @@ newman run tests/postman/TaskManager_API_Testing_Collection.json --reporters cli
 ```
 
 Keep the raw outputs. Review the exit code and failed assertions; investigate each failure before classifying it as an application defect.
+
+To repeat only the controlled fail-closed check against an isolated running server, set `$newmanJs = Join-Path (npm root -g) 'newman\bin\newman.js'` and run `& $python tests/postman/verify_fail_closed.py --collection tests/postman/TaskManager_API_Testing_Collection.json --newman-js $newmanJs --output rerun/postman/fail_closed`. Its nonzero Newman result is required and the Python harness exits successfully only after confirming no dependent HTTP execution and unchanged protected task data. A separate [guard-only result](evidence/postman/verification_corrected/guard_only_safety_check.json) started at DELETE with an empty collection ID and a stale environment ID: Newman sent **zero** HTTP requests, reported one failed pre-request assertion, and exited nonzero.
 
 ## Phase 3: JMeter performance testing
 
@@ -101,7 +108,7 @@ Each HTML report directory must not exist before its run. The JTL files are raw 
 | Average response time | 21.23 ms | 22.82 ms |
 | Minimum / maximum | 6 / 248 ms | 9 / 140 ms |
 | 95th percentile | 31 ms | 38 ms |
-| Throughput | 9.56 requests/s | 35.49 requests/s |
+| Throughput | 9.5639 requests/s | 35.4925 requests/s |
 | Errors / error rate | 0 / 0.00% | 0 / 0.00% |
 | Observed sample window | 10.456 s | 11.270 s |
 
@@ -111,8 +118,9 @@ The 20-user run delivered about 3.7 times the measured throughput while mean lat
 
 The Newman JSON and console log, both raw JTL files, both JMeter logs, and both generated HTML dashboards (as ZIP archives) are preserved. `evidence/jmeter/performance_comparison.md` records the computed comparison. No screenshots were needed because the raw reports and dashboards show actual execution.
 
-**Verified behavior:** all eight collection requests matched their assertions; all 500 JMeter samples returned HTTP 200; the database contained `[]` before and after load testing.  
-**Potential defect:** PUT with `"deadline": null` returns 200 but retains the previous deadline. The behavior is reproduced and recorded, while the expected ability to clear a deadline needs confirmation from the project team. The record includes create, update, and cleanup responses. The original application was not changed.
+**Verified behavior:** the original eight requests and the corrected ten-request verification matched their respective assertions; all 500 original final JMeter samples returned HTTP 200; the dataset contained `[]` before and after the original load tests. The [integrity check](evidence/postman/verification_corrected/evidence_integrity.json) compared SHA-256 hashes of 16 original evidence files to their previously published Git blobs and recalculated the final JTL metrics without rerunning JMeter.
+
+**BUG-005 corroboration:** PUT with `"deadline": null` returns 200 but retains the previous deadline. Ahmad's separate reproduction supports the team's [BUG-005](evidence/defects/BUG-005.md); it is not a separate report. The observed behavior is established, while the null-clearing expectation is inferred and needs requirement confirmation. The original application was not changed.
 
 ## Phase 5: GitHub collaboration
 

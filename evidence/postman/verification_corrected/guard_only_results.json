@@ -1,0 +1,339 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "2b87f24e-9203-4fd6-8cef-3d97bf59f1cc",
+        "name": "05 Delete created task",
+        "request": {
+          "url": {
+            "path": [
+              "tasks",
+              "{{task_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "f6fc4e1c-360e-4d5b-a9e1-f80024056d6f",
+              "type": "text/javascript",
+              "exec": [
+                "const capturedId = pm.collectionVariables.get('task_id');",
+                "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                "    !Number.isSafeInteger(Number(capturedId))) {",
+                "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                "  console.error(reason);",
+                "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                "  pm.execution.skipRequest();",
+                "} else {",
+                "  pm.variables.set('task_id', capturedId);",
+                "}"
+              ],
+              "_lastExecutionId": "a5def584-6a63-4f3e-bac7-449f38435708"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "c2b317be-54c3-48ac-b954-787a1a64deaa",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('204 with empty response body', function () {",
+                "  pm.response.to.have.status(204);",
+                "  pm.expect(pm.response.text()).to.eql('');",
+                "});"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:5000",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "task_id"
+      }
+    ],
+    "info": {
+      "_postman_id": "12b7016a-aaa7-4bf5-bfd2-0c398deddb6d",
+      "name": "Guard-only safety verification (expected failure)",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Task 5. Run in listed order against the isolated local Flask app at commit 83d90a8. The original eight-request Newman run is preserved separately. This expanded collection fails closed if task creation does not validate.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "b8f732b5-4c06-46f7-b395-cd2236265390",
+    "values": [
+      {
+        "type": "any",
+        "value": "1",
+        "key": "task_id"
+      }
+    ]
+  },
+  "globals": {
+    "id": "66658382-fdab-44f2-86f9-7e7d5142b053",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 1,
+        "pending": 0,
+        "failed": 1
+      },
+      "testScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 0,
+      "responseMin": 0,
+      "responseMax": 0,
+      "responseSd": 0,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1795965296331,
+      "completed": 1795965296404
+    },
+    "executions": [],
+    "transfers": {
+      "responseTotal": 0
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "Error",
+          "index": 0,
+          "test": "Fail closed: validated task_id required",
+          "message": "No validated task_id from successful creation; request skipped without HTTP execution.",
+          "stack": "Error: No validated task_id from successful creation; request skipped without HTTP execution.\n   at Object.eval sandbox-script.js:1:1)",
+          "checksum": "ad92cab02cf3658b72def94d15212c86",
+          "id": "57c44502-f1ae-482d-8476-a462d708fe99",
+          "timestamp": 1795965296367,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 1,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "2b87f24e-9203-4fd6-8cef-3d97bf59f1cc",
+          "name": "05 Delete created task",
+          "request": {
+            "url": {
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "f6fc4e1c-360e-4d5b-a9e1-f80024056d6f",
+                "type": "text/javascript",
+                "exec": [
+                  "const capturedId = pm.collectionVariables.get('task_id');",
+                  "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                  "    !Number.isSafeInteger(Number(capturedId))) {",
+                  "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                  "  console.error(reason);",
+                  "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                  "  pm.execution.skipRequest();",
+                  "} else {",
+                  "  pm.variables.set('task_id', capturedId);",
+                  "}"
+                ],
+                "_lastExecutionId": "a5def584-6a63-4f3e-bac7-449f38435708"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "c2b317be-54c3-48ac-b954-787a1a64deaa",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('204 with empty response body', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "2b87f24e-9203-4fd6-8cef-3d97bf59f1cc",
+              "name": "05 Delete created task",
+              "request": {
+                "url": {
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "DELETE"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "f6fc4e1c-360e-4d5b-a9e1-f80024056d6f",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const capturedId = pm.collectionVariables.get('task_id');",
+                      "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+                      "    !Number.isSafeInteger(Number(capturedId))) {",
+                      "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+                      "  console.error(reason);",
+                      "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+                      "  pm.execution.skipRequest();",
+                      "} else {",
+                      "  pm.variables.set('task_id', capturedId);",
+                      "}"
+                    ],
+                    "_lastExecutionId": "a5def584-6a63-4f3e-bac7-449f38435708"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "c2b317be-54c3-48ac-b954-787a1a64deaa",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('204 with empty response body', function () {",
+                      "  pm.response.to.have.status(204);",
+                      "  pm.expect(pm.response.text()).to.eql('');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "http://127.0.0.1:5000",
+              "key": "base_url"
+            },
+            {
+              "type": "any",
+              "value": "",
+              "key": "task_id"
+            }
+          ],
+          "info": {
+            "_postman_id": "12b7016a-aaa7-4bf5-bfd2-0c398deddb6d",
+            "name": "Guard-only safety verification (expected failure)",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Task 5. Run in listed order against the isolated local Flask app at commit 83d90a8. The original eight-request Newman run is preserved separately. This expanded collection fails closed if task creation does not validate.",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 1,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "931766d5-d7ab-435f-85eb-3f10f193770d",
+          "scriptId": "f6fc4e1c-360e-4d5b-a9e1-f80024056d6f",
+          "execution": "a5def584-6a63-4f3e-bac7-449f38435708"
+        }
+      }
+    ],
+    "error": null
+  }
+}

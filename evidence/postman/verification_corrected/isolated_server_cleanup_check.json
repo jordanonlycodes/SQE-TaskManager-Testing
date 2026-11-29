@@ -1,0 +1,10 @@
+{
+  "original_app": "C:\\Users\\ahmad\\Documents\\Codex\\2026-11-29\\begin-working-now-start-by-inspecting-2\\work\\original-clone",
+  "working_directory": "C:\\Users\\ahmad\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3a5d6ea6-d567-44fa-8024-ddae4681a0ba}\\Temp\\sqe-taskmanager-api-8iw6_pdo",
+  "expected_database": "C:\\Users\\ahmad\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3a5d6ea6-d567-44fa-8024-ddae4681a0ba}\\Temp\\sqe-taskmanager-api-8iw6_pdo\\tasks.db",
+  "python_version": "3.11.9",
+  "port": 5000,
+  "resolved_database": "C:\\Users\\ahmad\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3a5d6ea6-d567-44fa-8024-ddae4681a0ba}\\Temp\\sqe-taskmanager-api-8iw6_pdo\\tasks.db",
+  "database_isolated": true,
+  "disposable_directory_removed_after_server_stop": true
+}

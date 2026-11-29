@@ -1,0 +1,2 @@
+# Preserve Newman's original table padding in intentional failure logs.
+evidence/postman/verification_corrected/*_console.txt whitespace=-blank-at-eol

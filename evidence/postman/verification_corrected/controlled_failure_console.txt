@@ -1,0 +1,58 @@
+(node:25432) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Task Manager API Testing
+
+→ 01 List tasks
+  GET http://127.0.0.1:5000/tasks [200 OK, 248B, 44ms]
+  √  200 and JSON task array
+
+→ 02 Create valid task
+  POST http://127.0.0.1:5000/tasks [400 BAD REQUEST, 294B, 8ms]
+  1. 201 and created task fields
+  ┌
+  │ 'Creation failed validation; skipping task-specific GE
+  │ T, PUT and DELETE requests.'
+  └
+
+Attempting to set next request to 07 Create without title
+
+→ 07 Create without title
+  POST http://127.0.0.1:5000/tasks [400 BAD REQUEST, 294B, 8ms]
+  √  400 HTML error for missing title
+
+→ 08 Create with invalid deadline
+  POST http://127.0.0.1:5000/tasks [400 BAD REQUEST, 327B, 6ms]
+  √  400 HTML error for invalid deadline
+
+→ 09 Verify list unchanged after rejected creations
+  GET http://127.0.0.1:5000/tasks [200 OK, 248B, 7ms]
+  √  200 and rejected creations left baseline IDs unchanged
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                2 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                5 │                1 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 502ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 532B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 14ms [min: 6ms, max: 44ms, s.d.: 14ms] │
+└───────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                [39m
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 1.  AssertionError  201 and created task fields                           
+                     expected response to have status code 201 but got 400 
+                     at assertion:0 in test-script                         
+                     inside "02 Create valid task"                         

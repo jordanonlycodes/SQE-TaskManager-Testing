@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Task Manager API Testing",
-    "description": "Task 5. Run in listed order against the local Flask app at commit 83d90a8. One temporary task is created and deleted. Error assertions follow Flask's default HTML responses in the pinned source; execution remains to be verified.",
+    "description": "Task 5. Run in listed order against the isolated local Flask app at commit 83d90a8. The original eight-request Newman run is preserved separately. This expanded collection fails closed if task creation does not validate.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -32,6 +32,17 @@
       },
       "event": [
         {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('task_id');",
+              "pm.variables.set('task_id', '');",
+              "pm.collectionVariables.unset('baseline_ids');"
+            ]
+          }
+        },
+        {
           "listen": "test",
           "script": {
             "type": "text/javascript",
@@ -50,6 +61,7 @@
               "  pm.expect(t.deadline === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(t.deadline)).to.be.true;",
               "}",
               "  rows.forEach(taskShape);",
+              "  pm.collectionVariables.set('baseline_ids', JSON.stringify(rows.map(t => t.id).sort((a, b) => a - b)));",
               "});"
             ]
           }
@@ -87,10 +99,21 @@
       },
       "event": [
         {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('task_id');",
+              "pm.variables.set('task_id', '');"
+            ]
+          }
+        },
+        {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
+              "let validatedId = null;",
               "pm.test('201 and created task fields', function () {",
               "  pm.response.to.have.status(201);",
               "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
@@ -107,8 +130,18 @@
               "  pm.expect(t.title).to.eql('SQE API Task');",
               "  pm.expect(t.deadline).to.eql('2026-12-01');",
               "  pm.expect(t.completed).to.eql(false);",
-              "  pm.collectionVariables.set('task_id', String(t.id));",
-              "});"
+              "  pm.expect(Number.isSafeInteger(t.id) && t.id > 0, 'created ID must be a positive safe integer').to.eql(true);",
+              "  validatedId = t.id;",
+              "});",
+              "if (validatedId === null) {",
+              "  pm.collectionVariables.unset('task_id');",
+              "  pm.variables.set('task_id', '');",
+              "  console.error('Creation failed validation; skipping task-specific GET, PUT and DELETE requests.');",
+              "  pm.execution.setNextRequest('07 Create without title');",
+              "} else {",
+              "  pm.collectionVariables.set('task_id', String(validatedId));",
+              "  pm.variables.set('task_id', String(validatedId));",
+              "}"
             ]
           }
         }
@@ -131,6 +164,24 @@
         }
       },
       "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const capturedId = pm.collectionVariables.get('task_id');",
+              "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+              "    !Number.isSafeInteger(Number(capturedId))) {",
+              "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+              "  console.error(reason);",
+              "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  pm.variables.set('task_id', capturedId);",
+              "}"
+            ]
+          }
+        },
         {
           "listen": "test",
           "script": {
@@ -190,6 +241,24 @@
       },
       "event": [
         {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const capturedId = pm.collectionVariables.get('task_id');",
+              "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+              "    !Number.isSafeInteger(Number(capturedId))) {",
+              "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+              "  console.error(reason);",
+              "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  pm.variables.set('task_id', capturedId);",
+              "}"
+            ]
+          }
+        },
+        {
           "listen": "test",
           "script": {
             "type": "text/javascript",
@@ -218,6 +287,60 @@
       ]
     },
     {
+      "name": "04a Read back updated task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/{{task_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "{{task_id}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const capturedId = pm.collectionVariables.get('task_id');",
+              "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+              "    !Number.isSafeInteger(Number(capturedId))) {",
+              "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+              "  console.error(reason);",
+              "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  pm.variables.set('task_id', capturedId);",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 and updated fields persisted on independent GET', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "  const t = pm.response.json();",
+              "  pm.expect(String(t.id)).to.eql(pm.collectionVariables.get('task_id'));",
+              "  pm.expect(t.title).to.eql('SQE API Task Updated');",
+              "  pm.expect(t.deadline).to.eql('2026-12-02');",
+              "  pm.expect(t.completed).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "05 Delete created task",
       "request": {
         "method": "DELETE",
@@ -234,6 +357,24 @@
         }
       },
       "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const capturedId = pm.collectionVariables.get('task_id');",
+              "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+              "    !Number.isSafeInteger(Number(capturedId))) {",
+              "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+              "  console.error(reason);",
+              "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  pm.variables.set('task_id', capturedId);",
+              "}"
+            ]
+          }
+        },
         {
           "listen": "test",
           "script": {
@@ -265,6 +406,24 @@
         }
       },
       "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const capturedId = pm.collectionVariables.get('task_id');",
+              "if (typeof capturedId !== 'string' || !/^[1-9]\\d*$/.test(capturedId) ||",
+              "    !Number.isSafeInteger(Number(capturedId))) {",
+              "  const reason = 'No validated task_id from successful creation; request skipped without HTTP execution.';",
+              "  console.error(reason);",
+              "  pm.test('Fail closed: validated task_id required', function () { throw new Error(reason); });",
+              "  pm.execution.skipRequest();",
+              "} else {",
+              "  pm.variables.set('task_id', capturedId);",
+              "}"
+            ]
+          }
+        },
         {
           "listen": "test",
           "script": {
@@ -364,6 +523,41 @@
               "  pm.response.to.have.status(400);",
               "pm.expect(pm.response.headers.get('Content-Type') || '').to.include('text/html');",
               "  pm.expect(pm.response.text()).to.include('Invalid date format for deadline');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Verify list unchanged after rejected creations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 and rejected creations left baseline IDs unchanged', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "  const rows = pm.response.json();",
+              "  pm.expect(rows).to.be.an('array');",
+              "  const baseline = pm.collectionVariables.get('baseline_ids');",
+              "  pm.expect(baseline, 'initial list must have been validated').to.be.a('string');",
+              "  pm.expect(rows.map(t => t.id).sort((a, b) => a - b)).to.eql(JSON.parse(baseline));",
               "});"
             ]
           }

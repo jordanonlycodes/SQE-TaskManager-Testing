@@ -1,0 +1,37 @@
+(node:32520) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Guard-only safety verification (expected failure)
+
+→ 05 Delete created task
+  ┌
+  │ 'No validated task_id from successful creation; reques
+  │ t skipped without HTTP execution.'
+  └
+  1. Fail closed: validated task_id required
+
+┌─────────────────────────┬──────────┬──────────┐
+│                         │ executed │   failed │
+├─────────────────────────┼──────────┼──────────┤
+│              iterations │        1 │        0 │
+├─────────────────────────┼──────────┼──────────┤
+│                requests │        0 │        0 │
+├─────────────────────────┼──────────┼──────────┤
+│            test-scripts │        0 │        0 │
+├─────────────────────────┼──────────┼──────────┤
+│      prerequest-scripts │        1 │        0 │
+├─────────────────────────┼──────────┼──────────┤
+│              assertions │        1 │        1 │
+├─────────────────────────┴──────────┴──────────┤
+│ total run duration: 73ms                      │
+├───────────────────────────────────────────────┤
+│ total data received: 0B (approx)              │
+└───────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure [39m[31m detail                                                                                 [39m
+[90m    [39m[90m         [39m[90m                                                                                        [39m
+ 1.  Error    Fail closed: validated task_id required                                                
+              No validated task_id from successful creation; request skipped without HTTP execution. 
+              at assertion:0 in test-script                                                          
+              inside "05 Delete created task"                                                        
