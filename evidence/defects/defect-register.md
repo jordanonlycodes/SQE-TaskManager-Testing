@@ -14,4 +14,16 @@ All five retain Medium severity: each impairs a defined operation or validation 
 
 Original CAND-01–CAND-05 are reconciled to BUG-001–BUG-005. CAND-06 (prompt versus documented modal), CAND-07 (HTML errors despite broad JSON wording), and CAND-08 (date padding) remain separately scoped observations/candidates in [the candidate history](defect-candidates.md); they are not counted as additional confirmed core defects or failures.
 
-No new screenshot is necessary to verify the four API outcomes: status/body, state snapshots and tracebacks are saved. The optional exact presentation captures and missing rendered Edit prompt are listed in individual reports. Do not invent or replace screenshots. See [manual results](../../tests/manual/execution-summary.md) and [audit limitations](../../docs/evidence-audit.md).
+## Supplementary screenshots and provenance
+
+| Defect | Supplementary image | Evidence type and scope |
+|---|---|---|
+| BUG-001 | [Edit controls](screenshots/BUG-001-edit-controls.png) | Later live browser observation: complete title-only Edit prompt, no deadline editor |
+| BUG-002 | [Null title](screenshots/BUG-002-null-title.png) | Retrospective display of original TC-026 HTTP 500 and unchanged collection |
+| BUG-003 | [Numeric deadline](screenshots/BUG-003-numeric-deadline.png) | Retrospective display of original TC-027 HTTP 500 and unchanged collection |
+| BUG-004 | [Whitespace title](screenshots/BUG-004-whitespace-title.png) | Retrospective display of original TC-028 HTTP 201 and inserted task |
+| BUG-005 | [Deadline clearing](screenshots/BUG-005-deadline-clear.png) | Retrospective display of original TC-029 update and saved GET retaining the date |
+
+The lead supplied these images after the original executions. BUG-002–BUG-005 are **not screenshots captured during original execution** and do not represent reruns. Raw HTTP status/body files, collection snapshots and server logs remain primary. Input labels are retrospective annotations; the screenshots do not repair missing original request captures. BUG-001 is a later live observation, not an additional formal case. The optional create-controls screenshot is absent; original UI images/source still support that aspect.
+
+Results remain **30 black-box cases, 26 PASS, 4 FAIL, 86.67%; five white-box cases passed, with 100% statement and branch coverage of update_task(); five defects comprising four formal failures and one documented feature discrepancy**. No additional test counts are introduced. See [the screenshot index](screenshots/README.md), [manual results](../../tests/manual/execution-summary.md) and [audit limitations](../../docs/evidence-audit.md).
