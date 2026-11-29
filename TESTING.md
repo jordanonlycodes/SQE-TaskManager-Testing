@@ -17,7 +17,7 @@ PUT with `"deadline": null` returned HTTP 200 but retained the existing deadline
 
 Environment used: Windows build 26200, x64; Intel Core i5-13420H, 12 logical CPUs, about 16 GB RAM; Python 3.11.9 in an isolated virtual environment; Flask 2.2.2; Werkzeug 2.2.2; SQLAlchemy 2.1.9; Java 27.0.1.1; Apache JMeter 5.6.3; Newman 6.2.3; Git 2.52.0.
 
-Both repositories were cloned to separate directories. `git rev-parse HEAD` in the original clone returned the full commit above. The team repository [jordanonlycodes/SQE-TaskManager-Testing](https://github.com/jordanonlycodes/SQE-TaskManager-Testing) was empty on 29 November 2026. The connected account `p240756-prog` has pull but not push permission, so publishing a branch and opening a PR is pending.
+Both repositories were cloned to separate directories. `git rev-parse HEAD` in the original clone returned the full commit above. The team repository [jordanonlycodes/SQE-TaskManager-Testing](https://github.com/jordanonlycodes/SQE-TaskManager-Testing) was empty on 29 November 2026. Ahmad's correct GitHub username is `ahmadalishah0212`. The GitHub integration available during this audit is connected to a different person's account, so Ahmad's write access could not be verified and no publication was attempted.
 
 Python 3.11.9 and the pinned requirements were installed. The sandbox blocked SQLAlchemy's compiled extension files, so only those extension files were disabled **inside the disposable virtual environment**, allowing SQLAlchemy's included pure-Python modules to load. The original repository files were not edited. `python app.py` started the app and live checks confirmed GET `/tasks` returned JSON and a missing task returned a 404 HTML response.
 
@@ -116,7 +116,7 @@ The Newman JSON and console log, both raw JTL files, both JMeter logs, and both 
 
 ## Phase 5: GitHub collaboration
 
-The team remote is currently empty and this connection cannot push. Local commits are prepared on `testing/api-performance`, but a PR needs a remote `main` and write permission. Once Bilal establishes `main` and grants Ahmad write access, transplant these commits or copy the contribution onto a branch based on `main`, push `testing/api-performance`, and open a PR. Request Bilal Malik's review if his GitHub login is known and permissions allow it. Do not merge your own PR.
+The team remote was empty at the last check. Local commits are prepared on `testing/api-performance`, but a PR needs a remote `main` and write permission for Ahmad's GitHub account `ahmadalishah0212`. Neither permission nor Git authentication for that account is verified in this session. Connect that account, have the repository owner initialize `main` and grant write access if needed, then transplant these commits or copy the contribution onto a branch based on `main`. Push `testing/api-performance`, open a PR to `main`, and request Bilal Malik's review if his GitHub login is known. Do not merge your own PR.
 
 ## Ahmad's Presentation & Viva Notes
 
