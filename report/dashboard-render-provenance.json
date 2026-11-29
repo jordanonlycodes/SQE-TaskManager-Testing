@@ -1,0 +1,24 @@
+{
+  "kind": "Later browser rendering of preserved archived HTML; not an original execution screenshot or new load run",
+  "date": "2026-11-29",
+  "archive": "evidence/jmeter/report_20_users.zip",
+  "archive_sha256": "f05a8cefac7f9a657d38da65a7dca28495893dde531f62299d69a64a1d3f4b22",
+  "entry": "report_20_users/index.html",
+  "report_asset": "assets/jmeter-20-dashboard.png",
+  "asset_sha256": "d11ad0b10d32195596d9ece6046388641077ae3aa71fbbad6410b13000129b82",
+  "viewport": [
+    1600,
+    1300
+  ],
+  "renderer": "Chromium headless",
+  "flags": [
+    "--no-sandbox",
+    "--disable-gpu",
+    "--allow-file-access-from-files",
+    "--hide-scrollbars",
+    "--window-size=1600,1300",
+    "--virtual-time-budget=4000"
+  ],
+  "process": "Extracted archive to a temporary directory; opened file:// index.html with a temporary browser profile; captured complete viewport without image editing. No Task Manager HTTP requests or JMeter execution.",
+  "statistics": "Main report uses nearest-rank raw-JTL p95; dashboard uses its own interpolated percentile."
+}

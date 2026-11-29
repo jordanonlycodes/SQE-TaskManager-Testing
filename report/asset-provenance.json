@@ -1,0 +1,56 @@
+[
+  {
+    "source": "evidence/defects/screenshots/BUG-001-edit-controls.png",
+    "report_asset": "assets/BUG-001-edit-controls.png",
+    "sha256": "ecc3138977c8ed1506cdbf2376610085891d173d4dc5e8b5b29fc3a389aa6495",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/defects/screenshots/BUG-002-null-title.png",
+    "report_asset": "assets/BUG-002-null-title.png",
+    "sha256": "309cbac8aad9c6227c2f11a102759619ae5d660c6c32c6d7872944860ba65e05",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/defects/screenshots/BUG-003-numeric-deadline.png",
+    "report_asset": "assets/BUG-003-numeric-deadline.png",
+    "sha256": "3efb6aa481d58af52e8bebdeefe3321d299658eb323b42e251184dbc193334b9",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/defects/screenshots/BUG-004-whitespace-title.png",
+    "report_asset": "assets/BUG-004-whitespace-title.png",
+    "sha256": "2739f5c87eadf16b1b0780adcfc861ab69a928fcfec378d459c8459a0219d71c",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/defects/screenshots/BUG-005-deadline-clear.png",
+    "report_asset": "assets/BUG-005-deadline-clear.png",
+    "sha256": "83564fcd01bf6d98392e9999dfba2320a5f78a25a3adf1ff01c70c4c8b9b3f13",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/selenium/runs/2026-11-29T15-56-36-121Z-716d75bb/TC-001-pass.png",
+    "report_asset": "assets/selenium-TC-001-pass.png",
+    "sha256": "17f2db927aa4b19257629bad74d654cf93c2554dbe58fdc497946f6906f8fddb",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/selenium/runs/2026-11-29T15-56-36-121Z-716d75bb/TC-002-pass.png",
+    "report_asset": "assets/selenium-TC-002-pass.png",
+    "sha256": "3295333c0343ab188f8af5f8b99459dac7fa61c1c0f8ab6d6af123bec3243fd1",
+    "unaltered": true
+  },
+  {
+    "source": "evidence/selenium/runs/2026-11-29T15-56-36-121Z-716d75bb/TC-003-pass.png",
+    "report_asset": "assets/selenium-TC-003-pass.png",
+    "sha256": "3295333c0343ab188f8af5f8b99459dac7fa61c1c0f8ab6d6af123bec3243fd1",
+    "unaltered": true
+  },
+  {
+    "source": "docs/diagrams/update-task-cfg.svg",
+    "report_asset": "assets/update-task-cfg.svg",
+    "sha256": "ad9c0d674f25070752b4fc1b0b4ff6c7eb2097a6fa57925457f05a7a649665cb",
+    "unaltered": true
+  }
+]
