@@ -1,0 +1,126 @@
+{
+  "assignment": "SQE Assignment 3 — Task 4: Selenium Web Automation",
+  "runId": "2026-11-29T15-52-26-229Z-9c18f48c",
+  "runDirectory": "evidence/selenium/runs/2026-11-29T15-52-26-229Z-9c18f48c",
+  "executedAt": "2026-11-29T15:52:38.752Z",
+  "application": {
+    "repository": "BinaryNectar/task-manager",
+    "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+    "baseUrl": "http://127.0.0.1:5000"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "pythonVersion": "Python 3.11.9"
+  },
+  "summary": {
+    "total": 3,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 3,
+    "screenshotFailures": 3,
+    "cleanupFailures": 0
+  },
+  "results": [
+    {
+      "id": "TC-001",
+      "requirement": "FR-01, FR-02",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Positive",
+      "input": "Bilal",
+      "expected": "Exactly one new Bilal task is persisted with completed=false.",
+      "status": "BLOCKED",
+      "startedAt": "2026-11-29T15:52:26.245Z",
+      "screenshot": {
+        "status": "FAILED",
+        "error": "Browser session was not available for screenshot capture"
+      },
+      "serverReady": true,
+      "backendBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "error": "SessionNotCreatedError: session not created: Chrome failed to start: crashed.\n  (session not created: DevToolsActivePort file doesn't exist)\n  (The process started from chrome location C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.)\n    at Object.throwDecodedError (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:527:13)\n    at Executor.execute (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:459:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "cleanup": {
+        "createdIds": [],
+        "createdTasksRemoved": true,
+        "terminated": true,
+        "databaseRemoved": true
+      },
+      "appLog": " * Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 20:52:30] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:30] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:33] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:33] \"GET /tasks HTTP/1.1\" 200 -\r\n",
+      "finishedAt": "2026-11-29T15:52:33.101Z"
+    },
+    {
+      "id": "TC-002",
+      "requirement": "FR-01 (inferred UI input-validation requirement)",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Negative",
+      "input": "",
+      "expected": "No task is created; no particular native validation message is required.",
+      "status": "BLOCKED",
+      "startedAt": "2026-11-29T15:52:33.102Z",
+      "screenshot": {
+        "status": "FAILED",
+        "error": "Browser session was not available for screenshot capture"
+      },
+      "serverReady": true,
+      "backendBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "error": "SessionNotCreatedError: session not created: Chrome failed to start: crashed.\n  (session not created: DevToolsActivePort file doesn't exist)\n  (The process started from chrome location C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.)\n    at Object.throwDecodedError (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:527:13)\n    at Executor.execute (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:459:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "cleanup": {
+        "createdIds": [],
+        "createdTasksRemoved": true,
+        "terminated": true,
+        "databaseRemoved": true
+      },
+      "appLog": " * Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 20:52:35] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:35] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:35] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:35] \"GET /tasks HTTP/1.1\" 200 -\r\n",
+      "finishedAt": "2026-11-29T15:52:35.972Z"
+    },
+    {
+      "id": "TC-003",
+      "requirement": "FR-01 (inferred UI input-validation requirement)",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Negative",
+      "input": "   ",
+      "expected": "No task is created; no particular native validation message is required.",
+      "status": "BLOCKED",
+      "startedAt": "2026-11-29T15:52:35.972Z",
+      "screenshot": {
+        "status": "FAILED",
+        "error": "Browser session was not available for screenshot capture"
+      },
+      "serverReady": true,
+      "backendBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "error": "SessionNotCreatedError: session not created: Chrome failed to start: crashed.\n  (session not created: DevToolsActivePort file doesn't exist)\n  (The process started from chrome location C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.)\n    at Object.throwDecodedError (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:527:13)\n    at Executor.execute (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:459:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "cleanup": {
+        "createdIds": [],
+        "createdTasksRemoved": true,
+        "terminated": true,
+        "databaseRemoved": true
+      },
+      "appLog": " * Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 20:52:38] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:38] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:38] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:52:38] \"GET /tasks HTTP/1.1\" 200 -\r\n",
+      "finishedAt": "2026-11-29T15:52:38.752Z"
+    }
+  ],
+  "defects": [],
+  "executionBlockers": [
+    "TC-001: SessionNotCreatedError: session not created: Chrome failed to start: crashed.\n  (session not created: DevToolsActivePort file doesn't exist)\n  (The process started from chrome location C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.)\n    at Object.throwDecodedError (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:527:13)\n    at Executor.execute (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:459:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+    "TC-002: SessionNotCreatedError: session not created: Chrome failed to start: crashed.\n  (session not created: DevToolsActivePort file doesn't exist)\n  (The process started from chrome location C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.)\n    at Object.throwDecodedError (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:527:13)\n    at Executor.execute (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:459:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+    "TC-003: SessionNotCreatedError: session not created: Chrome failed to start: crashed.\n  (session not created: DevToolsActivePort file doesn't exist)\n  (The process started from chrome location C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.)\n    at Object.throwDecodedError (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:527:13)\n    at Executor.execute (C:\\Users\\Fatima Khan\\Documents\\Codex\\2026-11-29\\h\\work\\team\\node_modules\\selenium-webdriver\\lib\\http.js:459:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "limitations": [
+    "jsDelivr styling and icons are not asserted.",
+    "Each case uses a fresh temporary SQLite database that is removed only after Flask termination is confirmed.",
+    "Chrome headless was exercised; other browser engines were not covered."
+  ]
+}

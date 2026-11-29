@@ -1,0 +1,245 @@
+{
+  "assignment": "SQE Assignment 3 — Task 4: Selenium Web Automation",
+  "runId": "2026-11-29T15-53-07-898Z-6d2f5013",
+  "runDirectory": "evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013",
+  "executedAt": "2026-11-29T15:54:24.353Z",
+  "application": {
+    "repository": "BinaryNectar/task-manager",
+    "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+    "baseUrl": "http://127.0.0.1:5000"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "pythonVersion": "Python 3.11.9"
+  },
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0,
+    "screenshotFailures": 0,
+    "cleanupFailures": 0
+  },
+  "results": [
+    {
+      "id": "TC-001",
+      "requirement": "FR-01, FR-02",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Positive",
+      "input": "Bilal",
+      "expected": "Exactly one new Bilal task is persisted with completed=false.",
+      "status": "PASS",
+      "startedAt": "2026-11-29T15:53:07.907Z",
+      "screenshot": {
+        "status": "CAPTURED",
+        "path": "evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/TC-001-pass.png"
+      },
+      "serverReady": true,
+      "backendBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "browser": {
+        "name": "chrome",
+        "version": "158.0.8127.88"
+      },
+      "uiBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "actual": {
+        "baseline": {
+          "count": 0,
+          "ids": [],
+          "tasks": []
+        },
+        "afterCreate": {
+          "count": 1,
+          "ids": [
+            1
+          ],
+          "tasks": [
+            {
+              "id": 1,
+              "title": "Bilal",
+              "deadline": null,
+              "completed": false
+            }
+          ]
+        },
+        "createdTask": {
+          "id": 1,
+          "title": "Bilal",
+          "deadline": null,
+          "completed": false
+        },
+        "renderedBeforeRefresh": {
+          "id": 1,
+          "title": "Bilal",
+          "completed": false,
+          "checkboxId": "chk-1"
+        },
+        "renderedAfterRefresh": {
+          "id": 1,
+          "title": "Bilal",
+          "completed": false,
+          "checkboxId": "chk-1"
+        }
+      },
+      "cleanup": {
+        "createdIds": [
+          1
+        ],
+        "createdTasksRemoved": true,
+        "terminated": true,
+        "databaseRemoved": true
+      },
+      "appLog": " * Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 20:53:10] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:53:10] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:11] \"GET / HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:11] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:11] \"GET /favicon.ico HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:11] \"POST /tasks HTTP/1.1\" 201 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:11] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET / HTTP/1.1\" 304 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"DELETE /tasks/1 HTTP/1.1\" 204 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:12] \"GET /tasks HTTP/1.1\" 200 -\r\n",
+      "finishedAt": "2026-11-29T15:54:12.996Z"
+    },
+    {
+      "id": "TC-002",
+      "requirement": "FR-01 (inferred UI input-validation requirement)",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Negative",
+      "input": "",
+      "expected": "No task is created; no particular native validation message is required.",
+      "status": "PASS",
+      "startedAt": "2026-11-29T15:54:12.996Z",
+      "screenshot": {
+        "status": "CAPTURED",
+        "path": "evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/TC-002-pass.png"
+      },
+      "serverReady": true,
+      "backendBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "browser": {
+        "name": "chrome",
+        "version": "158.0.8127.88"
+      },
+      "uiBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "actual": {
+        "exactInput": "",
+        "baseline": {
+          "backend": {
+            "count": 0,
+            "ids": [],
+            "tasks": []
+          },
+          "uiCount": 0,
+          "uiIds": []
+        },
+        "duringObservation": {
+          "uiCount": 0,
+          "backend": {
+            "count": 0,
+            "ids": [],
+            "tasks": []
+          }
+        },
+        "afterRefresh": {
+          "backend": {
+            "count": 0,
+            "ids": [],
+            "tasks": []
+          },
+          "uiCount": 0,
+          "uiIds": []
+        }
+      },
+      "cleanup": {
+        "createdIds": [],
+        "createdTasksRemoved": true,
+        "terminated": true,
+        "databaseRemoved": true
+      },
+      "appLog": " * Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 20:54:14] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:14] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:16] \"GET / HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:16] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:16] \"GET /favicon.ico HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:17] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET / HTTP/1.1\" 304 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:18] \"GET /tasks HTTP/1.1\" 200 -\r\n",
+      "finishedAt": "2026-11-29T15:54:18.430Z"
+    },
+    {
+      "id": "TC-003",
+      "requirement": "FR-01 (inferred UI input-validation requirement)",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Negative",
+      "input": "   ",
+      "expected": "No task is created; no particular native validation message is required.",
+      "status": "PASS",
+      "startedAt": "2026-11-29T15:54:18.430Z",
+      "screenshot": {
+        "status": "CAPTURED",
+        "path": "evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/TC-003-pass.png"
+      },
+      "serverReady": true,
+      "backendBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "browser": {
+        "name": "chrome",
+        "version": "158.0.8127.88"
+      },
+      "uiBaseline": {
+        "count": 0,
+        "ids": [],
+        "tasks": []
+      },
+      "actual": {
+        "exactInput": "   ",
+        "baseline": {
+          "backend": {
+            "count": 0,
+            "ids": [],
+            "tasks": []
+          },
+          "uiCount": 0,
+          "uiIds": []
+        },
+        "duringObservation": {
+          "uiCount": 0,
+          "backend": {
+            "count": 0,
+            "ids": [],
+            "tasks": []
+          }
+        },
+        "afterRefresh": {
+          "backend": {
+            "count": 0,
+            "ids": [],
+            "tasks": []
+          },
+          "uiCount": 0,
+          "uiIds": []
+        }
+      },
+      "cleanup": {
+        "createdIds": [],
+        "createdTasksRemoved": true,
+        "terminated": true,
+        "databaseRemoved": true
+      },
+      "appLog": " * Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 20:54:20] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:20] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:21] \"GET / HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:22] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:22] \"GET /favicon.ico HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:22] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:22] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:22] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET / HTTP/1.1\" 304 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:23] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:24] \"GET /tasks HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 20:54:24] \"GET /tasks HTTP/1.1\" 200 -\r\n",
+      "finishedAt": "2026-11-29T15:54:24.353Z"
+    }
+  ],
+  "defects": [],
+  "executionBlockers": [],
+  "limitations": [
+    "jsDelivr styling and icons are not asserted.",
+    "Each case uses a fresh temporary SQLite database that is removed only after Flask termination is confirmed.",
+    "Chrome headless was exercised; other browser engines were not covered."
+  ]
+}
