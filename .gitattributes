@@ -2,3 +2,5 @@
 evidence/manual/sqe-task1.wTi4kV/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 # Generated original coverage reports are evidence; retain their original whitespace.
 evidence/whitebox/coverage-html/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+# Preserve Newmans original table padding in intentional failure logs.
+evidence/postman/verification_corrected/*_console.txt whitespace=-blank-at-eol

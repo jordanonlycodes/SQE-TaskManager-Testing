@@ -25,3 +25,7 @@ Use `uv pip show` in the existing Python 3.11.18 environment: it has no pip modu
 Known gaps include UI deadline cases/controls, normal API deadline replacement, invalid PUT dates and wider retrieval/type combinations. White-box coverage is limited to one selected method and five of nine feasible explicit decision paths. Partner Selenium, Postman and JMeter files/branches and PRs are untouched. No final assignment PDF or consolidated submission report is generated; partner review/integration remains pending. No handout was found for independent rubric validation.
 
 Recheck artifacts with `python scripts/audit_core_evidence.py`. Do not commit databases, virtual environments, credentials, node_modules or generated caches. Push only testing/core; no force-push or merge.
+
+## Ahmad: API and performance testing
+
+The [API and performance testing guide](TESTING.md) documents Ahmad Ali Shah's Postman and JMeter setup, safe Windows database isolation, final measured results, and limitations. The [Postman evidence index](evidence/postman/README.md) separates the accepted original eight-request run from the expanded safety verification. The [JMeter evidence index](evidence/jmeter/README.md) separates corrected concurrent runs from exploratory unpaced results.

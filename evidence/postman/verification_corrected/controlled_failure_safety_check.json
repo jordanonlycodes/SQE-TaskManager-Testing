@@ -1,0 +1,30 @@
+{
+  "sentinel_before": {
+    "completed": false,
+    "deadline": null,
+    "id": 1,
+    "title": "Protected stale-ID sentinel"
+  },
+  "seed_status": 201,
+  "newman_exit_code": 1,
+  "executed_items": [
+    "01 List tasks",
+    "02 Create valid task",
+    "07 Create without title",
+    "08 Create with invalid deadline",
+    "09 Verify list unchanged after rejected creations"
+  ],
+  "failure_count": 1,
+  "creation_failure_visible": true,
+  "skip_reason_visible": true,
+  "dependent_http_executions": [],
+  "sentinel_after": {
+    "completed": false,
+    "deadline": null,
+    "id": 1,
+    "title": "Protected stale-ID sentinel"
+  },
+  "sentinel_unchanged": true,
+  "final_list_check_executed": true,
+  "sentinel_cleanup_status": 204
+}

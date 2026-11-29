@@ -1,0 +1,21 @@
+{
+  "tested_at_local": "2026-11-29 04:24:03 +05:00",
+  "application_commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+  "request": "PUT /tasks/{id} with {\"deadline\":null}",
+  "expected_deadline": null,
+  "create_status": 201,
+  "created_response": {
+    "completed": false,
+    "deadline": "2026-12-01",
+    "id": 1,
+    "title": "Deadline clear reproduction"
+  },
+  "update_status": 200,
+  "updated_response": {
+    "completed": false,
+    "deadline": "2026-12-01",
+    "id": 1,
+    "title": "Deadline clear reproduction"
+  },
+  "cleanup_status": 204
+}
