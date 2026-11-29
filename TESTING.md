@@ -17,7 +17,7 @@ PUT with `"deadline": null` returned HTTP 200 but retained the existing deadline
 
 Environment used: Windows build 26200, x64; Intel Core i5-13420H, 12 logical CPUs, about 16 GB RAM; Python 3.11.9 in an isolated virtual environment; Flask 2.2.2; Werkzeug 2.2.2; SQLAlchemy 2.1.9; Java 27.0.1.1; Apache JMeter 5.6.3; Newman 6.2.3; Git 2.52.0.
 
-Both repositories were cloned to separate directories. `git rev-parse HEAD` in the original clone returned the full commit above. Ahmad's correct GitHub username is `ahmadalishah0212`. A read-only GitHub API check with that account confirmed `pull: true`, `push: false` for [jordanonlycodes/SQE-TaskManager-Testing](https://github.com/jordanonlycodes/SQE-TaskManager-Testing), and no `main` branch. The ChatGPT GitHub integration is connected to someone else and was not used to publish.
+Both repositories were cloned to separate directories. `git rev-parse HEAD` in the original clone returned the full commit above. Ahmad's correct GitHub username is `ahmadalishah0212`. The team's `main` branch was subsequently published at `520e32d0cc7ef5a64611d6c9aa7ddfdd08fc0afe`, fetched as `origin/main`, and integrated into `testing/api-performance` while retaining all seven original testing commits. A push dry run authenticated as Ahmad's account but GitHub denied write access with HTTP 403. The ChatGPT GitHub integration is connected to someone else and was not used to publish.
 
 Python 3.11.9 and the pinned requirements were installed. The sandbox blocked SQLAlchemy's compiled extension files, so only those extension files were disabled **inside the disposable virtual environment**, allowing SQLAlchemy's included pure-Python modules to load. The original repository files were not edited. `python app.py` started the app and live checks confirmed GET `/tasks` returned JSON and a missing task returned a 404 HTML response.
 
@@ -116,7 +116,7 @@ The Newman JSON and console log, both raw JTL files, both JMeter logs, and both 
 
 ## Phase 5: GitHub collaboration
 
-The team remote has no `main` commit. Local commits are prepared on `testing/api-performance`, but a PR needs a remote `main` and write permission for Ahmad's GitHub account `ahmadalishah0212`. Ahmad's local Git credential authenticates as the correct account, but GitHub confirms it cannot push to this repository. The repository owner must initialize `main` and grant Ahmad write access. Then transplant these commits or copy the contribution onto a branch based on `main`, push `testing/api-performance`, open a PR to `main`, and request Bilal Malik's review if his GitHub login is known. Do not merge your own PR.
+The team remote now has `main` at `520e32d0cc7ef5a64611d6c9aa7ddfdd08fc0afe`. The local `testing/api-performance` branch includes that commit as an ancestor and retains the original seven testing commits. A Git push dry run reached GitHub using `ahmadalishah0212`, but GitHub returned HTTP 403 because this account still lacks write access to the team repository. The owner must invite that username as a collaborator with write access, and Ahmad must accept the invitation. After access is granted, fetch `origin/main` again, review any new teammate changes, push this branch, open a PR targeting `main`, and request Bilal Malik's review if his GitHub login is known. Do not merge your own PR.
 
 ## Ahmad's Presentation & Viva Notes
 
