@@ -3,11 +3,11 @@
 **Assignment:** SQE Assignment 3, Tasks 5 and 6.  
 **Application:** [BinaryNectar/task-manager](https://github.com/BinaryNectar/task-manager) at exact commit `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`.  
 **Prepared:** 29 November 2026 (Asia/Karachi).  
-**Status:** Original API and load results are preserved. The corrected Postman collection passed a separate ten-request run and two fail-closed safety checks. This contribution is under review in [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1).
+**Status:** Integrated through merged [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1). Original API and load results are preserved. The corrected Postman collection passed a separate ten-request run; two intentional failure checks verified fail-closed behavior. See the [final integration audit](docs/final-integration-audit.md).
 
 ## Scope and source review
 
-The official assignment requires at least four API requests, one negative case, assertions, and Postman execution results. It also requires separate JMeter runs with 5 and 20 virtual users and a comparison of average response time, throughput, and error rate. This contribution covers those requirements with eight ordered API requests and one parameterized JMeter plan.
+The supplied assignment requirements call for at least four API requests, negative testing, assertions, and Postman execution results, plus separate JMeter runs with 5 and 20 virtual users and a comparison of average response time, throughput, and error rate. This contribution covers those requirements with ten ordered API requests in the corrected collection and one parameterized JMeter plan. The original eight-request execution remains a separate historical record.
 
 The pinned source defines GET/POST at `/tasks` and GET/PUT/DELETE at `/tasks/<int:task_id>`. Successful list and task responses are JSON. A task has numeric `id`, string `title`, nullable ISO-date `deadline`, and boolean `completed`. POST requires a title. An invalid deadline triggers HTTP 400. Missing tasks trigger HTTP 404. The live negative requests confirmed that Flask returns HTML error pages.
 
@@ -124,15 +124,15 @@ The Newman JSON and console log, both raw JTL files, both JMeter logs, and both 
 
 ## Phase 5: GitHub collaboration
 
-The team remote's `main` includes core testing and supplementary defect evidence. Its latest fetched commit is an ancestor of `testing/api-performance`; the original seven testing commits remain reachable. An authenticated GitHub API check returned login `ahmadalishah0212` and `push: true`. [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1) targets `main` and requests review from repository owner `jordanonlycodes`. Do not merge your own PR.
+All four contribution PRs are merged into `main`, with Ahmad's original testing commits and corrections preserved. [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1) merged through `16ecfcf`; the integrated audit baseline is `16e6807`, which also includes core, supplementary defect evidence and Selenium. The earlier authenticated API check of account `ahmadalishah0212` and repository push access is historical publication evidence. [The integration audit](docs/final-integration-audit.md) records current contribution ancestry and merge commits.
 
 ## Ahmad's Presentation & Viva Notes
 
 - **API:** an interface used by the UI or tests to send HTTP requests and receive responses. GET reads, POST creates, PUT updates, and DELETE removes.
 - **Status codes and assertions:** a code such as 201 or 404 describes the response outcome. An assertion automatically compares the actual result with an expected result.
-- **CRUD and negative testing:** the first five requests cover create, read, update, and delete. The last three check missing or invalid data and a deleted ID.
+- **CRUD and negative testing:** the original eight requests cover create, read, update, delete, a deleted ID, missing title and invalid date. The corrected ten-request collection adds independent PUT readback and a final baseline-ID check.
 - **Collection variables:** `base_url` avoids repeating the host. `task_id` is captured from POST so tests do not rely on a fixed database ID.
-- **Newman:** Postman's command-line runner, used here for eight executed requests and a saved machine-readable report.
+- **Newman:** Postman's command-line runner, used here for ten executed requests and ten counted assertion blocks in the corrected result; the original eight-request report is preserved separately.
 - **Virtual users, ramp-up, loops:** JMeter threads emulate users. Ramp-up spreads their start over 5 seconds. Each user sends 20 GET requests, paced 350 ms apart so all configured users overlap.
 - **Response time, throughput, percentile, error rate:** latency is time per request; throughput is requests per second; 95th percentile is the time at or below which 95% of samples fall; error rate is failed samples divided by total samples.
 - **JTL and Git:** a JTL stores each JMeter sample. A branch isolates work, commits record reviewable changes, and a pull request asks the lead to review before merging.

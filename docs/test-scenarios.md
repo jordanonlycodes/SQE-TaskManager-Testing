@@ -18,3 +18,5 @@ The scenario baseline is unchanged. A case can support several scenarios; retrie
 ## Execution and complementary white-box scope
 
 TC-026/027/028 fail proposed expectations under TS-07; TC-029 fails QR-04 under TS-06. TC-001 backend verification is complete. The nested STT retry supplies selected transitions and preliminary attempts are excluded from case counts. WB-001 complements FR-11, WB-003 FR-03, WB-004 normal FR-08 service-level replacement, and WB-005 FR-05; these direct method calls do not fill missing UI/API acceptance coverage. WB-002 checks unchanged values, not reopening. [White-box analysis](white-box-testing.md) records the five paths.
+
+Integrated Selenium automates the unchanged TC-001–TC-003 under TS-01. The corrected Postman collection adds standalone retrieval (TS-02), direct API editing with readback (TS-03/TS-06), creation/deletion and selected negative checks. These complementary executions are indexed in the [matrix](requirement-traceability-matrix.md#integrated-complementary-coverage) and [integration audit](final-integration-audit.md); the eight scenarios and 30 formal manual cases remain unchanged.

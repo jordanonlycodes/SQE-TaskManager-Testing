@@ -1,5 +1,7 @@
 # Selenium evidence index
 
+For final reporting use [the final corrected report](runs/2026-11-29T15-56-36-121Z-716d75bb/test-report.json) and [execution log](runs/2026-11-29T15-56-36-121Z-716d75bb/execution.log): **TC-001–TC-003, 3 PASS, 0 FAIL, 0 BLOCKED, zero screenshot or cleanup failures**. This is one execution of three canonical cases. Earlier successful runs are not additional cases, and the blocked attempt is excluded from this pass-rate calculation. PR #2 is merged; coverage remains headless Chrome only.
+
 ## Preserved original execution
 
 The files directly in this directory are the original execution evidence from commit `b66d11d`. They are retained byte-for-byte during the mandatory corrections. The original report and log are `test-report.json` and `execution.log`; the original per-case screenshots are `TC-001-pass.png`, `TC-002-pass.png`, and `TC-003-pass.png`. `preparation-browser-navigation-smoke.log` records the preparation smoke check. `diagnostics/` contains retained screenshots from an intermediate teardown diagnostic; see its README for context.

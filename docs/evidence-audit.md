@@ -1,5 +1,7 @@
 # Core evidence audit and reconciliation
 
+Integration update: this document retains the original core audit and its evidence limitations. PRs #1–#4 are now merged; [the final integration audit](final-integration-audit.md) reconciles partner results and submission readiness without changing historical records.
+
 Audit scope: local testing/core repository and original application at `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`. Operator: Bilal Malik (24P-3061); teammates Fatima Khan and Ahmad Ali Shah, roll numbers not supplied. This is a core testing audit, not the final consolidated assignment report or PDF.
 
 ## Inventory and preservation

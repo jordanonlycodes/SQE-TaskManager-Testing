@@ -116,7 +116,7 @@ TC-030 also forbids intervening creation after deletion. HTTP 400 bodies need no
 
 ## Scope and pending work
 
-Totals: EP 7 + BVA 6 + DTT 4 + STT 6 + SBT 2 + EG 5 = **30**. These are design counts, not execution metrics. See the [matrix](requirement-traceability-matrix.md) for API/UI gaps. Missing UI deadline functionality, normal API date editing, invalid PUT dates, richer retrieval and type cases remain coverage gaps; no extra formal IDs have been introduced. No final consolidated submission report is included. [Separate white-box analysis](white-box-testing.md) covers only the selected update_task method.
+Totals: EP 7 + BVA 6 + DTT 4 + STT 6 + SBT 2 + EG 5 = **30**. These are design counts, not execution metrics. See the [matrix](requirement-traceability-matrix.md) for API/UI gaps. Within these 30 cases, normal API date editing has no formal case; the integrated Postman PUT/readback now supplies complementary coverage. Missing UI deadline functionality, invalid PUT dates, richer retrieval and type cases remain gaps; no extra formal IDs have been introduced. The final consolidated submission report is deferred. [Separate white-box analysis](white-box-testing.md) covers only the selected update_task method.
 
 ## Audited execution disposition
 
