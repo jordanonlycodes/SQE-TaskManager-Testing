@@ -6,6 +6,7 @@ This intentionally failing Newman run is separate from the successful collection
 import argparse
 import json
 import subprocess
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -78,7 +79,11 @@ def main():
         executions = report["run"]["executions"]
         names = [entry["item"]["name"] for entry in executions]
         failures = report["run"]["failures"]
-        _, after = request("GET", f"{base_url}/tasks/{task_id}")
+        try:
+            _, after = request("GET", f"{base_url}/tasks/{task_id}")
+        except urllib.error.HTTPError as exc:
+            after = None
+            result["sentinel_after_http_error"] = exc.code
         result.update(
             {
                 "newman_exit_code": process.returncode,
@@ -108,7 +113,10 @@ def main():
             }
         )
     finally:
-        cleanup_status, _ = request("DELETE", f"{base_url}/tasks/{task_id}")
+        try:
+            cleanup_status, _ = request("DELETE", f"{base_url}/tasks/{task_id}")
+        except urllib.error.HTTPError as exc:
+            cleanup_status = exc.code
         result["sentinel_cleanup_status"] = cleanup_status
         (output / "controlled_failure_safety_check.json").write_text(
             json.dumps(result, indent=2) + "\n", encoding="utf-8"

@@ -3,7 +3,7 @@
 **Assignment:** SQE Assignment 3, Tasks 5 and 6.  
 **Application:** [BinaryNectar/task-manager](https://github.com/BinaryNectar/task-manager) at exact commit `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`.  
 **Prepared:** 29 November 2026 (Asia/Karachi).  
-**Status:** API collection and both load configurations executed locally. Raw results are preserved under `evidence/`. The testing branch is ready for a pull request to the team repository.
+**Status:** Original API and load results are preserved. The corrected Postman collection passed a separate ten-request run and two fail-closed safety checks. This contribution is under review in [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1).
 
 ## Scope and source review
 
@@ -17,7 +17,7 @@ PUT with `"deadline": null` returned HTTP 200 but retained the existing deadline
 
 Environment used: Windows build 26200, x64; Intel Core i5-13420H, 12 logical CPUs, about 16 GB RAM; Python 3.11.9 in an isolated virtual environment; Flask 2.2.2; Werkzeug 2.2.2; SQLAlchemy 2.1.9; Java 27.0.1.1; Apache JMeter 5.6.3; Newman 6.2.3; Git 2.52.0.
 
-Both repositories were cloned to separate directories. `git rev-parse HEAD` in the original clone returned the full commit above. Ahmad's correct GitHub username is `ahmadalishah0212`. The team's `main` branch was published at `520e32d0cc7ef5a64611d6c9aa7ddfdd08fc0afe`, fetched as `origin/main`, and integrated into `testing/api-performance` while retaining all seven original testing commits. A later authenticated GitHub API check confirmed this account has repository push access. The ChatGPT GitHub integration is connected to someone else and was not used for publication.
+Both repositories were cloned to separate directories. `git rev-parse HEAD` in the original clone returned the full commit above. Ahmad's correct GitHub username is `ahmadalishah0212`. The team's `main` branch began at `520e32d0cc7ef5a64611d6c9aa7ddfdd08fc0afe`; its later core-testing merge at `4fc4659594491037944241f60e98a2803162863e` was also integrated into `testing/api-performance`. All seven original testing commits remain in history. The core evidence was not edited; the shared README and `.gitattributes` retain the lead's content with scoped additions for Ahmad's work. An authenticated GitHub API check confirmed Ahmad's account has repository push access. The ChatGPT GitHub integration was not used for publication.
 
 Python 3.11.9 and the pinned requirements were installed. The sandbox blocked SQLAlchemy's compiled extension files, so only those extension files were disabled **inside the disposable virtual environment**, allowing SQLAlchemy's included pure-Python modules to load. The original repository files were not edited. `python app.py` started the app and live checks confirmed GET `/tasks` returned JSON and a missing task returned a 404 HTML response.
 
@@ -124,7 +124,7 @@ The Newman JSON and console log, both raw JTL files, both JMeter logs, and both 
 
 ## Phase 5: GitHub collaboration
 
-The team remote has `main` at `520e32d0cc7ef5a64611d6c9aa7ddfdd08fc0afe`. The local `testing/api-performance` branch includes that commit as an ancestor and retains the original seven testing commits. An authenticated GitHub API check returned login `ahmadalishah0212` and `push: true` for the team repository, confirming the collaborator invitation is active. The final branch should be pushed, proposed as a PR targeting `main`, and reviewed by repository owner `jordanonlycodes`. Do not merge your own PR.
+The team remote's latest reviewed `main` is `4fc4659594491037944241f60e98a2803162863e`, which is an ancestor of `testing/api-performance`. The original seven testing commits remain reachable. An authenticated GitHub API check returned login `ahmadalishah0212` and `push: true`. [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1) targets `main` and requests review from repository owner `jordanonlycodes`. Do not merge your own PR.
 
 ## Ahmad's Presentation & Viva Notes
 
