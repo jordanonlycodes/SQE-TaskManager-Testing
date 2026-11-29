@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-7.3.1, pluggy-1.7.0 -- /home/jordan/Desktop/SQE/task-manager/.venv311/bin/python
+rootdir: /home/jordan/Desktop/SQE/SQE-TaskManager-Testing/tests/whitebox
+collecting ... collected 5 items
+
+../../home/jordan/Desktop/SQE/SQE-TaskManager-Testing/tests/whitebox/test_update_task.py::test_wb001_nonexistent_task PASSED [ 20%]
+../../home/jordan/Desktop/SQE/SQE-TaskManager-Testing/tests/whitebox/test_update_task.py::test_wb002_no_updates PASSED [ 40%]
+../../home/jordan/Desktop/SQE/SQE-TaskManager-Testing/tests/whitebox/test_update_task.py::test_wb003_title_only PASSED [ 60%]
+../../home/jordan/Desktop/SQE/SQE-TaskManager-Testing/tests/whitebox/test_update_task.py::test_wb004_deadline_only PASSED [ 80%]
+../../home/jordan/Desktop/SQE/SQE-TaskManager-Testing/tests/whitebox/test_update_task.py::test_wb005_completed_only PASSED [100%]
+
+- generated xml file: /home/jordan/Desktop/SQE/SQE-TaskManager-Testing/evidence/whitebox/safety-verification/pytest-results.xml -
+============================== 5 passed in 0.49s ===============================

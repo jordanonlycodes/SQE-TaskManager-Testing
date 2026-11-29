@@ -1,0 +1,164 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "label": "Start",
+      "kind": "start",
+      "line": "40"
+    },
+    {
+      "id": "N2",
+      "label": "Open session and retrieve task",
+      "kind": "process",
+      "line": "41\u201343"
+    },
+    {
+      "id": "N3",
+      "label": "Task is None?",
+      "kind": "decision",
+      "line": "44"
+    },
+    {
+      "id": "N4",
+      "label": "Raise TaskNotFoundError",
+      "kind": "exception",
+      "line": "45"
+    },
+    {
+      "id": "N5",
+      "label": "Title is not None?",
+      "kind": "decision",
+      "line": "46"
+    },
+    {
+      "id": "N6",
+      "label": "Update title",
+      "kind": "process",
+      "line": "47"
+    },
+    {
+      "id": "N7",
+      "label": "Deadline is not None?",
+      "kind": "decision",
+      "line": "48"
+    },
+    {
+      "id": "N8",
+      "label": "Update deadline",
+      "kind": "process",
+      "line": "49"
+    },
+    {
+      "id": "N9",
+      "label": "Completed is not None?",
+      "kind": "decision",
+      "line": "50"
+    },
+    {
+      "id": "N10",
+      "label": "Update completion status",
+      "kind": "process",
+      "line": "51"
+    },
+    {
+      "id": "N11",
+      "label": "Commit and initiate return",
+      "kind": "process",
+      "line": "52\u201353"
+    },
+    {
+      "id": "N12",
+      "label": "Close session in finally",
+      "kind": "finally",
+      "line": "54\u201355"
+    },
+    {
+      "id": "N13",
+      "label": "Exit",
+      "kind": "start",
+      "line": "Return / propagate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "N1",
+      "target": "N2",
+      "label": ""
+    },
+    {
+      "source": "N2",
+      "target": "N3",
+      "label": ""
+    },
+    {
+      "source": "N3",
+      "target": "N4",
+      "label": "True"
+    },
+    {
+      "source": "N3",
+      "target": "N5",
+      "label": "False"
+    },
+    {
+      "source": "N4",
+      "target": "N12",
+      "label": ""
+    },
+    {
+      "source": "N5",
+      "target": "N6",
+      "label": "True"
+    },
+    {
+      "source": "N5",
+      "target": "N7",
+      "label": "False"
+    },
+    {
+      "source": "N6",
+      "target": "N7",
+      "label": ""
+    },
+    {
+      "source": "N7",
+      "target": "N8",
+      "label": "True"
+    },
+    {
+      "source": "N7",
+      "target": "N9",
+      "label": "False"
+    },
+    {
+      "source": "N8",
+      "target": "N9",
+      "label": ""
+    },
+    {
+      "source": "N9",
+      "target": "N10",
+      "label": "True"
+    },
+    {
+      "source": "N9",
+      "target": "N11",
+      "label": "False"
+    },
+    {
+      "source": "N10",
+      "target": "N11",
+      "label": ""
+    },
+    {
+      "source": "N11",
+      "target": "N12",
+      "label": ""
+    },
+    {
+      "source": "N12",
+      "target": "N13",
+      "label": ""
+    }
+  ]
+}

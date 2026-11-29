@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1450" viewBox="0 0 1180 1450">
+<title>TaskService.update_task — logical control flow</title>
+<desc>13 nodes, 16 edges, four explicit predicates. Finally runs before return or propagation.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+<rect width="1180" height="1450" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#0f172a">
+<text x="35" y="35" font-size="21" font-weight="bold">TaskService.update_task()</text>
+<g id="E1" data-source="N1" data-target="N2" data-label=""><path d="M550 102 V150" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E2" data-source="N2" data-target="N3" data-label=""><path d="M550 230 V275" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E3" data-source="N3" data-target="N4" data-label="True"><path d="M410 330 H320" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="345" y="318" font-size="15" fill="#475569">True</text>
+</g>
+<g id="E4" data-source="N3" data-target="N5" data-label="False"><path d="M550 385 V445" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="565" y="418" font-size="15" fill="#475569">False</text>
+</g>
+<g id="E5" data-source="N4" data-target="N12" data-label=""><path d="M170 370 V1190 H370" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E6" data-source="N5" data-target="N6" data-label="True"><path d="M690 500 H830" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="745" y="488" font-size="15" fill="#475569">True</text>
+</g>
+<g id="E7" data-source="N5" data-target="N7" data-label="False"><path d="M550 555 V615" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="565" y="588" font-size="15" fill="#475569">False</text>
+</g>
+<g id="E8" data-source="N6" data-target="N7" data-label=""><path d="M980 540 V590 H550 V615" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E9" data-source="N7" data-target="N8" data-label="True"><path d="M690 670 H830" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="745" y="658" font-size="15" fill="#475569">True</text>
+</g>
+<g id="E10" data-source="N7" data-target="N9" data-label="False"><path d="M550 725 V785" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="565" y="758" font-size="15" fill="#475569">False</text>
+</g>
+<g id="E11" data-source="N8" data-target="N9" data-label=""><path d="M980 710 V760 H550 V785" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E12" data-source="N9" data-target="N10" data-label="True"><path d="M690 840 H830" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="745" y="828" font-size="15" fill="#475569">True</text>
+</g>
+<g id="E13" data-source="N9" data-target="N11" data-label="False"><path d="M550 895 V980" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="565" y="928" font-size="15" fill="#475569">False</text>
+</g>
+<g id="E14" data-source="N10" data-target="N11" data-label=""><path d="M980 880 V945 H550 V980" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E15" data-source="N11" data-target="N12" data-label=""><path d="M550 1060 V1150" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="E16" data-source="N12" data-target="N13" data-label=""><path d="M550 1230 V1318" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+<g id="N1" data-kind="start">
+<rect x="450" y="38" width="200" height="64" rx="32" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+<text x="550" y="62" text-anchor="middle" font-weight="bold">N1</text><text x="550" y="86" text-anchor="middle">Start</text></g>
+<g id="N2" data-kind="process">
+<rect x="370.0" y="150" width="360" height="80" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="550" y="182" text-anchor="middle" font-weight="bold">N2</text><text x="550" y="206" text-anchor="middle">Open session and retrieve task</text></g>
+<g id="N3" data-kind="decision">
+<polygon points="550,275 690,330 550,385 410,330" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="550" y="322" text-anchor="middle" font-weight="bold">N3</text><text x="550" y="346" text-anchor="middle">Task is None?</text></g>
+<g id="N4" data-kind="exception">
+<rect x="20.0" y="290" width="300" height="80" rx="10" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+<text x="170" y="322" text-anchor="middle" font-weight="bold">N4</text><text x="170" y="346" text-anchor="middle">Raise TaskNotFoundError</text></g>
+<g id="N5" data-kind="decision">
+<polygon points="550,445 690,500 550,555 410,500" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="550" y="492" text-anchor="middle" font-weight="bold">N5</text><text x="550" y="516" text-anchor="middle">Title is not None?</text></g>
+<g id="N6" data-kind="process">
+<rect x="830.0" y="460" width="300" height="80" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="980" y="492" text-anchor="middle" font-weight="bold">N6</text><text x="980" y="516" text-anchor="middle">Update title</text></g>
+<g id="N7" data-kind="decision">
+<polygon points="550,615 690,670 550,725 410,670" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="550" y="662" text-anchor="middle" font-weight="bold">N7</text><text x="550" y="686" text-anchor="middle">Deadline is not None?</text></g>
+<g id="N8" data-kind="process">
+<rect x="830.0" y="630" width="300" height="80" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="980" y="662" text-anchor="middle" font-weight="bold">N8</text><text x="980" y="686" text-anchor="middle">Update deadline</text></g>
+<g id="N9" data-kind="decision">
+<polygon points="550,785 690,840 550,895 410,840" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="550" y="832" text-anchor="middle" font-weight="bold">N9</text><text x="550" y="856" text-anchor="middle">Completed is not None?</text></g>
+<g id="N10" data-kind="process">
+<rect x="830.0" y="800" width="300" height="80" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="980" y="832" text-anchor="middle" font-weight="bold">N10</text><text x="980" y="856" text-anchor="middle">Update completion status</text></g>
+<g id="N11" data-kind="process">
+<rect x="370.0" y="980" width="360" height="80" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="550" y="1012" text-anchor="middle" font-weight="bold">N11</text><text x="550" y="1036" text-anchor="middle">Commit and initiate return</text></g>
+<g id="N12" data-kind="finally">
+<rect x="370.0" y="1150" width="360" height="80" rx="10" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+<text x="550" y="1182" text-anchor="middle" font-weight="bold">N12</text><text x="550" y="1206" text-anchor="middle">Close session in finally</text></g>
+<g id="N13" data-kind="start">
+<rect x="450" y="1318" width="200" height="64" rx="32" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+<text x="550" y="1342" text-anchor="middle" font-weight="bold">N13</text><text x="550" y="1366" text-anchor="middle">Exit</text></g>
+<text x="35" y="1400" font-size="16">V(G) = 16 − 13 + 2 = 5 · Five basis paths · Nine feasible explicit decision paths</text>
+<text x="35" y="1428" font-size="14" fill="#475569">Explicit task-not-found path included; implicit database exceptions outside this model.</text>
+</g></svg>

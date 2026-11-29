@@ -1,0 +1,356 @@
+ * Serving Flask app '/home/jordan/Desktop/SQE/task-manager/app.py'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [29/Nov/2026 15:58:11] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:58:31] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 15:58:31] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:50:36] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:50:42] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 16:50:42] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:52:43] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 16:52:43] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:52:56] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 16:52:56] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:54:19] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:55:15] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:55:34] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:56:36] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 16:56:36] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 16:57:36] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:59:22] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:59:35] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:01:07] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:02:32] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:02:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:02:32] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:02:32] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:02:53] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:02:53] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:03:03] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:04] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:03:04] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:10] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:10] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:03:10] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:17] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:17] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:03:17] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:17] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:03:56] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:03:56] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:25:57] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:25:57] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:25:57] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:22] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:22] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:26:22] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:22] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:30] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:26:30] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:26:39] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:39] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:26:39] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:39] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:49] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:26:49] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:26:56] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:56] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:26:56] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:26:56] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:27:01] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:27:01] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:27:08] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:27:08] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:27:08] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:27:09] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:27:15] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:27:15] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:27:21] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:27:21] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:27:21] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:30:37] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:30:37] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:30:37] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:30:37] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:30:52] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:30:52] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:30:57] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:30:57] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:30:57] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:31:05] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:31:05] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:31:05] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:31:13] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:31:13] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [29/Nov/2026 17:31:13] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:25] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:25] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:44:25] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:35] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:35] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:40] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:44:40] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:44:47] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:47] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:44:47] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:58] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:44:58] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:45:04] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:45:04] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:45:11] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:45:11] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:45:11] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:46:53] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:46:53] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:48:47] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:49:35] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:49:35] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:49:35] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:49:54] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:49:54] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:49:54] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:50:01] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:50:01] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:52:42] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:52:42] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:52:49] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:52:49] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:52:51] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:52:51] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:54:30] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:54:30] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:55:08] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:55:08] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:56:24] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:56:24] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:57:05] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:57:05] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:57:05] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:57:10] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:57:10] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:57:12] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:57:12] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:58:21] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:58:21] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:58:26] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:58:26] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:59:22] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:59:23] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:59:33] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 17:59:33] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 17:59:42] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:59:42] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 17:59:42] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 17:59:47] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 17:59:47] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:01:12] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:01:12] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:01:30] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:01:30] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:02:37] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:02:37] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:02:49] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:02:49] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:02:49] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:02:54] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:02:54] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:04:13] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:04:13] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:04:16] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:04:16] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:05:12] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:05:12] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:05:21] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:05:21] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:05:27] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:05:27] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:05:27] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:06:10] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:06:10] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:07:11] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:07:11] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:07:15] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:07:15] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:08:04] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:08:04] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:10:30] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:10:35] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:10:35] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:10:36] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:10:36] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:12:00] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:12:00] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:13:39] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:14:12] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:14:12] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:15:10] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:15:16] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:15:16] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:16:13] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:16:21] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:16:21] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:17:23] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:17:49] "PUT /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:17:49] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:18:08] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:18:08] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:19:01] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:19:09] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:19:09] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:19:11] "[36mGET /?utm_source=chatgpt.com HTTP/1.1[0m" 304 -
+127.0.0.1 - - [29/Nov/2026 18:19:11] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:20:04] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:20:04] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:22:12] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:22:12] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:22:12] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:22:18] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:22:18] "[33mPUT /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:22:18] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:22:18] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:23:55] "GET /tasks HTTP/1.1" 200 -
+[2026-11-29 18:23:55,136] ERROR in app: Exception on /tasks [POST]
+Traceback (most recent call last):
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: NOT NULL constraint failed: tasks.title
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 2525, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 1822, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 1820, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 1796, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/routes.py", line 98, in create_task
+    task = service.create_task(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/services.py", line 34, in create_task
+    session.commit()
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2177, in commit
+    trans.commit(_to_root=True)
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>", line 2, in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1412, in commit
+    self._prepare_impl()
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>", line 2, in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1386, in _prepare_impl
+    self.session.flush()
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4626, in flush
+    self._flush(objects)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4769, in _flush
+    with util.safe_reraise():
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4730, in _flush
+    flush_context.execute()
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 467, in execute
+    rec.execute(self)
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 643, in execute
+    util.preloaded.orm_persistence._save_obj(
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 92, in _save_obj
+    _emit_insert_statements(
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1250, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+           ^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: tasks.title
+[SQL: INSERT INTO tasks (title, deadline, completed) VALUES (?, ?, ?)]
+[parameters: (None, None, 0)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+127.0.0.1 - - [29/Nov/2026 18:23:55] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+127.0.0.1 - - [29/Nov/2026 18:23:55] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:24:35] "GET /tasks HTTP/1.1" 200 -
+[2026-11-29 18:24:35,263] ERROR in app: Exception on /tasks [POST]
+Traceback (most recent call last):
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 2525, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 1822, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 1820, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages/flask/app.py", line 1796, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/routes.py", line 96, in create_task
+    deadline = format_date(data.get("deadline", None))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordan/Desktop/SQE/task-manager/routes.py", line 26, in format_date
+    input_string = datetime.strptime(input_string, "%Y-%m-%d").date()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: strptime() argument 1 must be str, not int
+127.0.0.1 - - [29/Nov/2026 18:24:35] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+127.0.0.1 - - [29/Nov/2026 18:24:35] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:25:04] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:25:04] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:25:04] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:25:04] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:25:53] "[35m[1mDELETE /tasks/1 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:25:53] "[33mGET /tasks/1 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:26:08] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:26:08] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:26:08] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:28:52] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:28:52] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:28:52] "GET /tasks/2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:29:01] "PUT /tasks/2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:29:01] "GET /tasks/2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:29:01] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:30:23] "[35m[1mDELETE /tasks/2 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:30:23] "[33mGET /tasks/2 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:30:44] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:30:44] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [29/Nov/2026 18:30:44] "GET /tasks/2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 18:30:50] "[35m[1mDELETE /tasks/2 HTTP/1.1[0m" 204 -
+127.0.0.1 - - [29/Nov/2026 18:30:50] "[33mDELETE /tasks/2 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:30:50] "[33mGET /tasks/2 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [29/Nov/2026 18:30:50] "GET /tasks HTTP/1.1" 200 -

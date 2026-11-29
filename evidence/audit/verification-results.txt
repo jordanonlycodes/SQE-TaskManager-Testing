@@ -1,0 +1,7 @@
+PASS: 30 unchanged designs, technique counts 7/6/4/6/2/5, current verdicts 26 PASS / 4 FAIL (86.67%).
+PASS: 176 complete HTTP captures, 23 recomputed comparisons, 23 existing screenshots; selected states and four failures reconciled.
+PASS: original artifact hashes unchanged (770 local files of 770; all 768 committed evidence blobs match; two rebuild-control files stay local).
+PASS: original five PASS / 0.41 s preserved; separate verification five PASS / 0.49 s; function 14/14 statements and 8/8 branches, file and HTML/source metrics reconciled.
+PASS: CFG SVG/Mermaid/model agree on 13 nodes / 16 edges; V(G)=5 and nine feasible paths; source excerpt matches lines 40–55.
+PASS: 532 local documentation links, 52 Bash blocks syntax-only; original tracked source/protected database hashes unchanged; staged boundaries checked.
+No black-box requests, application startup or table operations performed by this audit script.
