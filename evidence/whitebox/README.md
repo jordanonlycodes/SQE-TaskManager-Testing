@@ -1,0 +1,9 @@
+# White-box evidence index
+
+Original operator run (2026-11-29): [pytest text](pytest-results.txt), [JUnit XML](pytest-results.xml), [file coverage text](coverage-summary.txt), [coverage JSON](coverage.json), [function metrics](function-coverage.txt) and [HTML index](coverage-html/index.html). All are preserved byte-for-byte. The original [five-test implementation](original-test_update_task.py) is archived for provenance only; its old fixture has no fail-closed safeguard and must not be executed against real/manual data.
+
+Original outcomes: WB-001–WB-005 all PASS; pytest summary 0.41 s; XML suite 0.420 s. Coverage JSON function summary: 14/14 statements, 8/8 branch outcomes. Entire file: 25/52 statements, 8/12 branch outcomes; combined 51.5625%, displayed 52%. The HTML source page agrees with the pinned method and metrics. The saved original fixture/database-path command transcript is absent; do not claim retrospectively verified original isolation.
+
+[Safety-verification](safety-verification/) is a new, explicitly separate run after the fixture safeguard: five cases passed in 0.49 s. It contains pytest text/XML, coverage text/JSON, environment path, six actual guard rejection checks and before/after protected-file hashes. [Current test fixture](../../tests/whitebox/test_update_task.py) retains the five original assertions; [execution instructions](../../tests/whitebox/README.md) reproduce isolated runs. This additional run is not counted as another five formal tests.
+
+The [original artifact manifest](../audit/original-artifacts.csv) hashes all pre-audit evidence. HTML JS/CSS/images are necessary offline report assets, not installed dependencies. The local coverage-html/status.json rebuild cache and generated coverage-html/.gitignore are preserved locally but excluded from the evidence commit. Databases, .coverage, .pytest_cache, bytecode and virtual environments are excluded. No screenshots are invented.

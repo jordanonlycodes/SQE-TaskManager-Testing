@@ -1,0 +1,23 @@
+2026-11-29T15:46:41+05:00
+Linux jordan-arch 7.3.4-arch1-2 #1 SMP PREEMPT_DYNAMIC Thu, 12 Nov 2026 20:11:37 +0000 x86_64 GNU/Linux
+Python 3.11.18
+Name: flask
+Version: 2.2.2
+Location: /home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages
+Requires: click, itsdangerous, jinja2, werkzeug
+Required-by:
+---
+Name: sqlalchemy
+Version: 2.1.9
+Location: /home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages
+Requires: typing-extensions
+Required-by:
+---
+Name: werkzeug
+Version: 2.2.2
+Location: /home/jordan/Desktop/SQE/task-manager/.venv311/lib/python3.11/site-packages
+Requires: markupsafe
+Required-by: flask
+3.53.1
+83d90a8b6bf970a93028e56f1dbe66926bbbeab0
+database=/tmp/sqe-task1.wTi4kV/tasks.db

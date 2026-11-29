@@ -1,0 +1,31 @@
+{
+  "before": {
+    "/home/jordan/Desktop/SQE/task-manager/README.md": "d927e5648c45ed394c563a5115d116638052b507affa363e3c751c1f278d1740",
+    "/home/jordan/Desktop/SQE/task-manager/app.py": "d29d6b5fbe7c3616a20469d5c01a01f072e1f797cfe2474b3b87dd3a7c762c1d",
+    "/home/jordan/Desktop/SQE/task-manager/database.py": "f496dd3292220f98e65692ddba9fce5a0631b45c8e7ce6cc66df05f0a00a31a6",
+    "/home/jordan/Desktop/SQE/task-manager/models.py": "ba70e81c35381bfd6a95cfd99916c22711bb0c97310842080ef6070b313cbe5a",
+    "/home/jordan/Desktop/SQE/task-manager/requirements.txt": "8891d16e533a9751cbe1ec25bbae3747ac5bd3338e31aaf2726616ee67ec4dd0",
+    "/home/jordan/Desktop/SQE/task-manager/routes.py": "64da478d14284f2d5e5a11ea25ddc8eae2fd90b7a9aa09d3b7679ad48635c495",
+    "/home/jordan/Desktop/SQE/task-manager/services.py": "8a36a803e62093e557e089d216918e175163519c32888a50e970d6be25667f33",
+    "/home/jordan/Desktop/SQE/task-manager/static/index.html": "da5f220a2043acf4962f950a0be21fac92c28e3a9059b01c82fd81c65ca254bd",
+    "/home/jordan/Desktop/SQE/task-manager/test_routes.py": "9502f6f48ad197a4c7e78e976de934c016539731dfba17b6be1e64659681f830",
+    "/home/jordan/Desktop/SQE/task-manager/tasks.db": "68da560e199330624d288b57b1c6c73433688e9185d82bb7ab7547ce0d8e2c0c",
+    "/tmp/sqe-task1.wTi4kV/tasks.db": "deae2d5bf1bae4f06d90b789266a365d8f673f88fa47416adc8d764766dc9f11",
+    "/tmp/sqe-task1.wTi4kV/TC-025/tasks.db": "a67326e1a4fb020aea898711d79dc5d1d666b1fb62a055945add245995061c04"
+  },
+  "after": {
+    "/home/jordan/Desktop/SQE/task-manager/README.md": "d927e5648c45ed394c563a5115d116638052b507affa363e3c751c1f278d1740",
+    "/home/jordan/Desktop/SQE/task-manager/app.py": "d29d6b5fbe7c3616a20469d5c01a01f072e1f797cfe2474b3b87dd3a7c762c1d",
+    "/home/jordan/Desktop/SQE/task-manager/database.py": "f496dd3292220f98e65692ddba9fce5a0631b45c8e7ce6cc66df05f0a00a31a6",
+    "/home/jordan/Desktop/SQE/task-manager/models.py": "ba70e81c35381bfd6a95cfd99916c22711bb0c97310842080ef6070b313cbe5a",
+    "/home/jordan/Desktop/SQE/task-manager/requirements.txt": "8891d16e533a9751cbe1ec25bbae3747ac5bd3338e31aaf2726616ee67ec4dd0",
+    "/home/jordan/Desktop/SQE/task-manager/routes.py": "64da478d14284f2d5e5a11ea25ddc8eae2fd90b7a9aa09d3b7679ad48635c495",
+    "/home/jordan/Desktop/SQE/task-manager/services.py": "8a36a803e62093e557e089d216918e175163519c32888a50e970d6be25667f33",
+    "/home/jordan/Desktop/SQE/task-manager/static/index.html": "da5f220a2043acf4962f950a0be21fac92c28e3a9059b01c82fd81c65ca254bd",
+    "/home/jordan/Desktop/SQE/task-manager/test_routes.py": "9502f6f48ad197a4c7e78e976de934c016539731dfba17b6be1e64659681f830",
+    "/home/jordan/Desktop/SQE/task-manager/tasks.db": "68da560e199330624d288b57b1c6c73433688e9185d82bb7ab7547ce0d8e2c0c",
+    "/tmp/sqe-task1.wTi4kV/tasks.db": "deae2d5bf1bae4f06d90b789266a365d8f673f88fa47416adc8d764766dc9f11",
+    "/tmp/sqe-task1.wTi4kV/TC-025/tasks.db": "a67326e1a4fb020aea898711d79dc5d1d666b1fb62a055945add245995061c04"
+  },
+  "unchanged": true
+}
