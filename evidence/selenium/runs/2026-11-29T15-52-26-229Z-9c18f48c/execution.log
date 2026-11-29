@@ -1,0 +1,12 @@
+SQE Assignment 3 Task 4 Selenium run — 2026-11-29T15:52:38.752Z
+Run ID: 2026-11-29T15-52-26-229Z-9c18f48c
+Evidence directory: evidence/selenium/runs/2026-11-29T15-52-26-229Z-9c18f48c
+Application: http://127.0.0.1:5000
+Application Git commit: 83d90a8b6bf970a93028e56f1dbe66926bbbeab0
+Node: v26.13.1
+Python: Python 3.11.9
+TC-001 BLOCKED; input="Bilal"; actual=undefined; screenshot=FAILED; error=SessionNotCreatedError: session not created: Chrome failed to start: crashed.
+TC-002 BLOCKED; input=""; actual=undefined; screenshot=FAILED; error=SessionNotCreatedError: session not created: Chrome failed to start: crashed.
+TC-003 BLOCKED; input="   "; actual=undefined; screenshot=FAILED; error=SessionNotCreatedError: session not created: Chrome failed to start: crashed.
+Summary: 0/3 passed; 0 failed; 3 blocked; 3 screenshot failures; 0 cleanup failures
+Report: evidence/selenium/runs/2026-11-29T15-52-26-229Z-9c18f48c/test-report.json

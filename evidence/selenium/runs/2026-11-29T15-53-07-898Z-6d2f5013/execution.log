@@ -1,0 +1,12 @@
+SQE Assignment 3 Task 4 Selenium run — 2026-11-29T15:54:24.353Z
+Run ID: 2026-11-29T15-53-07-898Z-6d2f5013
+Evidence directory: evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013
+Application: http://127.0.0.1:5000
+Application Git commit: 83d90a8b6bf970a93028e56f1dbe66926bbbeab0
+Node: v26.13.1
+Python: Python 3.11.9
+TC-001 PASS; input="Bilal"; actual={"baseline":{"count":0,"ids":[],"tasks":[]},"afterCreate":{"count":1,"ids":[1],"tasks":[{"id":1,"title":"Bilal","deadline":null,"completed":false}]},"createdTask":{"id":1,"title":"Bilal","deadline":null,"completed":false},"renderedBeforeRefresh":{"id":1,"title":"Bilal","completed":false,"checkboxId":"chk-1"},"renderedAfterRefresh":{"id":1,"title":"Bilal","completed":false,"checkboxId":"chk-1"}}; screenshot=CAPTURED (evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/TC-001-pass.png)
+TC-002 PASS; input=""; actual={"exactInput":"","baseline":{"backend":{"count":0,"ids":[],"tasks":[]},"uiCount":0,"uiIds":[]},"duringObservation":{"uiCount":0,"backend":{"count":0,"ids":[],"tasks":[]}},"afterRefresh":{"backend":{"count":0,"ids":[],"tasks":[]},"uiCount":0,"uiIds":[]}}; screenshot=CAPTURED (evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/TC-002-pass.png)
+TC-003 PASS; input="   "; actual={"exactInput":"   ","baseline":{"backend":{"count":0,"ids":[],"tasks":[]},"uiCount":0,"uiIds":[]},"duringObservation":{"uiCount":0,"backend":{"count":0,"ids":[],"tasks":[]}},"afterRefresh":{"backend":{"count":0,"ids":[],"tasks":[]},"uiCount":0,"uiIds":[]}}; screenshot=CAPTURED (evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/TC-003-pass.png)
+Summary: 3/3 passed; 0 failed; 0 blocked; 0 screenshot failures; 0 cleanup failures
+Report: evidence/selenium/runs/2026-11-29T15-53-07-898Z-6d2f5013/test-report.json
