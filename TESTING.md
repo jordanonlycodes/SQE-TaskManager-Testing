@@ -124,7 +124,7 @@ The Newman JSON and console log, both raw JTL files, both JMeter logs, and both 
 
 ## Phase 5: GitHub collaboration
 
-The team remote's latest reviewed `main` is `4fc4659594491037944241f60e98a2803162863e`, which is an ancestor of `testing/api-performance`. The original seven testing commits remain reachable. An authenticated GitHub API check returned login `ahmadalishah0212` and `push: true`. [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1) targets `main` and requests review from repository owner `jordanonlycodes`. Do not merge your own PR.
+The team remote's `main` includes core testing and supplementary defect evidence. Its latest fetched commit is an ancestor of `testing/api-performance`; the original seven testing commits remain reachable. An authenticated GitHub API check returned login `ahmadalishah0212` and `push: true`. [PR #1](https://github.com/jordanonlycodes/SQE-TaskManager-Testing/pull/1) targets `main` and requests review from repository owner `jordanonlycodes`. Do not merge your own PR.
 
 ## Ahmad's Presentation & Viva Notes
 
