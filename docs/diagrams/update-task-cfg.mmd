@@ -1,0 +1,30 @@
+flowchart TD
+    N1["N1: Start"]
+    N2["N2: Open session and retrieve task"]
+    N3{"N3: Task is None?"}
+    N4["N4: Raise TaskNotFoundError"]
+    N5{"N5: Title is not None?"}
+    N6["N6: Update title"]
+    N7{"N7: Deadline is not None?"}
+    N8["N8: Update deadline"]
+    N9{"N9: Completed is not None?"}
+    N10["N10: Update completion status"]
+    N11["N11: Commit and initiate return"]
+    N12["N12: Close session in finally"]
+    N13["N13: Exit"]
+    N1 --> N2
+    N2 --> N3
+    N3 -->|True| N4
+    N3 -->|False| N5
+    N4 --> N12
+    N5 -->|True| N6
+    N5 -->|False| N7
+    N6 --> N7
+    N7 -->|True| N8
+    N7 -->|False| N9
+    N8 --> N9
+    N9 -->|True| N10
+    N9 -->|False| N11
+    N10 --> N11
+    N11 --> N12
+    N12 --> N13

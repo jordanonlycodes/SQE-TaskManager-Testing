@@ -1,0 +1,5 @@
+Verification purpose: fixture safeguard only; original five-case evidence remains unchanged.
+Python: /home/jordan/Desktop/SQE/task-manager/.venv311/bin/python
+Isolated database: /tmp/sqe-whitebox-lshchd56/tasks.db
+Python 3.11.18
+Pinned commit: 83d90a8b6bf970a93028e56f1dbe66926bbbeab0

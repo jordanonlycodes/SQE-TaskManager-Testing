@@ -1,0 +1,7 @@
+missing designation: rejected (Refusing table operations: SQE_WB_TMPDIR is required)
+missing marker: rejected (Missing or invalid explicit white-box isolation marker)
+original application directory: rejected (Use a dedicated /tmp/sqe-whitebox-* temporary directory)
+original database engine: rejected (Refusing table operations outside the designated testing directory)
+relative database URL: rejected (Refusing table operations outside the designated testing directory)
+database symlink to original: rejected (Refusing table operations outside the designated testing directory)
+6 isolation rejection checks passed; no table operations used by rejection checks
