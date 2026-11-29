@@ -1,6 +1,6 @@
 # Black-box testing design
 
-The 30 formal cases are the project lead’s designs, organized by six techniques. They exercise externally observable UI and HTTP behavior; inspecting implementation for endpoints, provenance and isolation does not convert this work into white-box testing. No formal cases have been run. Read the [formal cases](../tests/blackbox/test-cases.md), [requirements](functional-requirements.md) and [execution guide](../tests/manual/execution-guide.md) together.
+The 30 formal cases are the project lead’s designs, organized by six techniques. They exercise externally observable UI and HTTP behavior; inspecting implementation for endpoints, provenance and isolation does not convert this work into white-box testing. The lead’s existing runs have been audited: **26 PASS, 4 FAIL of 30 (86.67%)**. No black-box reruns were performed during finalization; [results and limitations](../tests/manual/execution-summary.md) distinguish saved artifacts from operator-confirmed actions. Read the [formal cases](../tests/blackbox/test-cases.md), [requirements](functional-requirements.md) and [execution guide](../tests/manual/execution-guide.md) together.
 
 ## Equivalence Partitioning (EP): 7 cases
 
@@ -62,7 +62,7 @@ C1 is valid title supplied versus title field omitted. C2 is valid deadline vers
 | TC-016 | `{"deadline":"2026-12-01"}` |
 | TC-017 | `{"deadline":"2026-12-32"}` |
 
-The design covers all four rules (4/4 planned), not an observed pass rate. R4 asserts HTTP 400 and no creation, without prescribing which invalid field must be reported first. This table does not cover every title or date type.
+The design covers all four rules; saved TC-014–TC-017 artifacts support PASS for all four, with request inputs operator-confirmed. This rule coverage is distinct from the overall case pass rate. R4 asserts HTTP 400 and no creation, without prescribing which invalid field must be reported first. This table does not cover every title or date type.
 
 ## State Transition Testing (STT): 6 cases
 
@@ -116,4 +116,8 @@ TC-030 also forbids intervening creation after deletion. HTTP 400 bodies need no
 
 ## Scope and pending work
 
-Totals: EP 7 + BVA 6 + DTT 4 + STT 6 + SBT 2 + EG 5 = **30**. These are design counts, not execution metrics. See the [matrix](requirement-traceability-matrix.md) for API/UI gaps. Missing UI deadline functionality, normal API date editing, invalid PUT dates, richer retrieval and type cases remain coverage gaps; no extra formal IDs have been introduced. No final consolidated submission report or white-box work is included.
+Totals: EP 7 + BVA 6 + DTT 4 + STT 6 + SBT 2 + EG 5 = **30**. These are design counts, not execution metrics. See the [matrix](requirement-traceability-matrix.md) for API/UI gaps. Missing UI deadline functionality, normal API date editing, invalid PUT dates, richer retrieval and type cases remain coverage gaps; no extra formal IDs have been introduced. No final consolidated submission report is included. [Separate white-box analysis](white-box-testing.md) covers only the selected update_task method.
+
+## Audited execution disposition
+
+EP 7/7, BVA 6/6, DTT 4/4, STT 6/6 and SBT 2/2 pass; EG 1/5 passes, with TC-026–TC-029 failing the supplied proposed quality expectations. BUG-001 is separate from those four failures. TC-001 backend records are sufficient; gestures/refresh are operator-confirmed. STT preliminary captures and API setup deviations, split lifecycle evidence, and restart instrumentation limits are disclosed in [the audit](evidence-audit.md). The frozen case-design defaults remain Not Run/Not Executed; current actuals are in the execution ledger.

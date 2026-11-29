@@ -1,6 +1,6 @@
 # Manual execution guide
 
-**Prepared only: do not mistake these commands for executed evidence.** The project lead runs them later. All 30 ledger rows currently say Not Executed / Not Run. Read the [formal cases](../blackbox/test-cases.md) for required checkpoints and the [environment baseline](../../docs/test-environment.md) before starting. No pytest, application fixes or white-box work is authorized by this guide.
+**Audit complete: existing runs are preserved; do not repeat completed tests merely to follow this guide.** The [audited execution summary](execution-summary.md) and [results ledger](execution-results.csv) contain 26 PASS and 4 FAIL. Commands below are for later justified reproduction in a fresh run directory, not a transcript of the existing run. Read the [formal cases](../blackbox/test-cases.md) for required checkpoints and the [environment baseline](../../docs/test-environment.md) before starting. This guide covers manual testing; [white-box reproduction](../whitebox/README.md) uses a separate guarded database. No application fixes are included.
 
 ## Batch order and ownership
 
@@ -11,7 +11,7 @@
 5. API batch D: TC-021, TC-026–TC-030.
 6. Browser/system batch E: TC-025 with its dedicated persistent database; stop the previous server before switching working directories.
 
-This execution order changes no IDs, inputs or outcomes. Complete each case’s evidence and cleanup before starting another. If a prerequisite fails, record the observation and Blocked status as appropriate instead of guessing later outcomes. Once a case has been executed, record Pass only if every required checkpoint succeeded; record Fail for an observed mismatch after valid setup. All untouched cases stay Not Run. Preserve fixed user-specified titles; do not append timestamps to Bilal, DTT titles, presentation titles or Persistence Test.
+This execution order changes no IDs, inputs or outcomes. Complete each case’s evidence and cleanup before starting another. If a prerequisite fails, record the observation and BLOCKED status as appropriate instead of guessing later outcomes. Once a case has been executed, record PASS only if every required checkpoint succeeded; record FAIL for an observed mismatch after valid setup. All untouched cases stay Not Run. Preserve fixed user-specified titles; do not append timestamps to Bilal, DTT titles, presentation titles or Persistence Test.
 
 ## 1. Prepare Terminal A (server)
 
@@ -28,7 +28,7 @@ export APP=/home/jordan/Desktop/SQE/task-manager
 export REPO=/home/jordan/Desktop/SQE/SQE-TaskManager-Testing
 git -C "$APP" rev-parse HEAD
 python --version
-python -m pip show Flask Werkzeug SQLAlchemy
+uv pip show --python "$VIRTUAL_ENV/bin/python" Flask Werkzeug SQLAlchemy 2>&1
 python -c 'import sqlite3; print(sqlite3.sqlite_version)'
 WORK=$(mktemp -d /tmp/sqe-task1.XXXXXX)
 RUN=${WORK##*/}
@@ -41,7 +41,7 @@ cd "$WORK"
   date -Is
   uname -a
   python --version
-  python -m pip show Flask Werkzeug SQLAlchemy
+  uv pip show --python "$VIRTUAL_ENV/bin/python" Flask Werkzeug SQLAlchemy 2>&1
   python -c 'import sqlite3; print(sqlite3.sqlite_version)'
   git -C "$APP" rev-parse HEAD
   printf 'database=%s/tasks.db\n' "$PWD"
@@ -74,8 +74,10 @@ Do not continue if the directory checks fail. Record browser/version and operato
 req() {
   local label="$1" method="$2" path="$3"
   shift 3
+  printf '%s %s\n' "$method" "$path" > "$EVIDENCE/$label.request"
   local args=()
   if [ "$#" -gt 0 ]; then
+    printf '%s\n' "$1" >> "$EVIDENCE/$label.request"
     args=(-H 'Content-Type: application/json' --data-binary "$1")
   fi
   curl --silent --show-error --request "$method" \
@@ -117,7 +119,7 @@ LISTPY
 req baseline GET /tasks
 ```
 
-The fresh database should have an empty list. If it contains unknown tasks, stop and check process/path ownership. Each req call saves raw headers, body, HTTP status and curl exit code. Transport failure or HTTP 000 means no valid application response; inspect the server before proceeding. HTTP errors may have HTML bodies; do not force JSON parsing for errors. Bodies can be opened with a text editor or `cat`. For successful JSON use, for example:
+The fresh database should have an empty list. If it contains unknown tasks, stop and check process/path ownership. For new runs each req call saves the method/path/payload, raw headers, body, HTTP status and curl exit code. Existing evidence predates the .request capture addition. Transport failure or HTTP 000 means no valid application response; inspect the server before proceeding. HTTP errors may have HTML bodies; do not force JSON parsing for errors. Bodies can be opened with a text editor or `cat`. For successful JSON use, for example:
 
 ```bash
 python -m json.tool "$EVIDENCE/baseline.body"

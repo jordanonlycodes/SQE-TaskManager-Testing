@@ -1,9 +1,14 @@
-# Manual evidence
+# Manual evidence index
 
-No formal evidence has been captured. Use [the execution guide](../../tests/manual/execution-guide.md) to create a unique run directory here and record environment details. Planned references in case designs are naming conventions, not proof of execution.
+The [audited summary](../../tests/manual/execution-summary.md) and [results CSV](../../tests/manual/execution-results.csv) record **26 PASS, 4 FAIL of 30** (86.67%). All cases were executed by the lead; the audit inspects saved artifacts and distinguishes operator-confirmed actions. It did not repeat black-box tests.
 
-Use `<RUN>/TC-004-before.body`, `TC-004-post.status`, `TC-004-post.headers`, `TC-004-post.body`, `TC-004-after.body`, `TC-004-get.body`, and `TC-004-cleanup.*` for request evidence. Number UI screenshots by checkpoint, for example `TC-018-01-before.png`, `TC-018-02-completed.png`, `TC-018-03-after-refresh.png`. For TC-024 capture every mandatory checkpoint; for TC-025 retain before/after server logs, database path and GET snapshots as well as screenshots. Record setup failure and unexpected outcomes as observed.
+- [Main run](sqe-task1.wTi4kV/): TC-001–TC-017 primary captures, incomplete preliminary TC-018–TC-020, lifecycle screenshots, environment/server records, restart logs/path/screenshots.
+- [Nested retry](sqe-task1.wTi4kV/stt-retry-20261129-174942/): selected TC-018–TC-030 HTTP artifacts, STT screenshots and TC-024 baseline screenshot. TC-024/025 use supplementary main-directory screenshots/logs.
+- [Artifact audit](../../docs/evidence-audit.md): chronology, context mismatches, cleanup limitations and restart checkpoint reconciliation.
+- [Original SHA-256 manifest](../audit/original-artifacts.csv) and [case index](../audit/manual-case-index.csv): byte preservation and exact selected paths.
 
-Update [execution-results.csv](../../tests/manual/execution-results.csv) only after actual execution. Keep the design CSV as the original Not Run baseline. Use Pass, Fail or Blocked for future executed/blocked runs with a dated explanation; leave unattempted cases Not Run. If setup or an external dependency prevents reaching the test action, record Blocked rather than inventing an application failure. Copy the results ledger to the run folder before another run would overwrite it.
+Raw files remain unchanged, including the original TC-025-before-retsart.png typo. Status/header/body/transport files are one HTTP capture; all 176 transport results are curl_exit=0. A successful transport does not imply a passing test: HTTP 500, unwanted 201 and unchanged-date HTTP 200 are retained failures. TC-029’s preexisting id=1 remains in later collections; only the formal id=2 cleanup is recorded. Preliminary attempts are not additional formal cases.
 
-Do not stage SQLite files, environments, node_modules, credentials or caches. Review evidence for private information before a later evidence commit; this design commit contains no actual screenshots or HTTP captures. Retain failed outcomes, do not replace them with an expected result. UI cases TC-001–TC-003 are assigned to the Selenium member; coordinate before recording execution.
+For future captures use unique run directories and `<TC-ID>-<checkpoint>.status/.headers/.body/.transport/.request` labels, plus screenshots named for the actual state. .request is a new recommendation, not a claim that old payload captures exist. Save real IDs and compare before/after collections. Never overwrite old artifacts, fabricate images or backdate operator notes. Exact browser version and some gesture/stop transcripts were not recorded; the ledger discloses this.
+
+Do not commit databases, environments, node_modules, secrets or caches. Keep the case-design CSV as a frozen unexecuted design baseline; current results live in the execution ledger. Partner Selenium automation ownership is unchanged; these records are manual evidence, not proof of Selenium execution.

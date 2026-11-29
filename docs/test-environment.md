@@ -1,37 +1,46 @@
-# Test environment and inspection baseline
+# Test environment, execution provenance and isolation
 
-| Item | Baseline / provenance |
+| Item | Verified record / scope |
 |---|---|
-| Inspection date | 2026-11-29, Asia/Karachi |
-| Testing repository | ~/Desktop/SQE/SQE-TaskManager-Testing |
-| Testing branch | testing/core (verified) |
-| Upstream origin | https://github.com/BinaryNectar/task-manager.git (local origin verified) |
-| Application checkout | ~/Desktop/SQE/task-manager |
-| Selected revision | 83d90a8b6bf970a93028e56f1dbe66926bbbeab0 (HEAD verified; commit subject Update README.md) |
-| Operating system | Arch Linux (provided by lead; record actual version at execution) |
-| Python | 3.11.18 (existing .venv311 interpreter version verified without importing application) |
-| Flask / Werkzeug | 2.2.2 pinned in upstream requirements.txt; Flask 2.2.2 also provided by lead. Record installed versions when executing. |
-| SQLAlchemy / SQLite | SQLAlchemy >=2.0,<3.0 declared; SQLite driver version and installed SQLAlchemy version to be recorded during execution |
-| Frontend | HTML/CSS/JavaScript, Bootstrap and icons loaded from jsDelivr; record browser/version and any CDN loading problems |
+| Application revision | 83d90a8b6bf970a93028e56f1dbe66926bbbeab0; local HEAD and tracked-source integrity verified |
+| Upstream | https://github.com/BinaryNectar/task-manager |
+| Testing branch | testing/core |
+| OS | Arch Linux; recorded kernel 7.3.4-arch1-2, x86_64 |
+| Python | 3.11.18; /home/jordan/Desktop/SQE/task-manager/.venv311 |
+| Environment creator | uv 0.13.9 in .venv311/pyvenv.cfg; pip module absent, verified |
+| Flask / Werkzeug | 2.2.2 / 2.2.2 in manual environment record |
+| SQLAlchemy / SQLite | 2.1.9 / 3.53.1 in manual environment record |
+| White-box tools | pytest 7.3.1, coverage.py 7.17.5; text/JSON records agree |
+| Browser | Chromium-style screenshots; exact product/version not recorded |
 | URL | http://127.0.0.1:5000/; API /tasks |
-| State | Design complete; formal testing pending; all cases Not Run / Not Executed |
+| Operator | Bilal Malik (24P-3061) |
+| Team | Fatima Khan, Ahmad Ali Shah; roll numbers not supplied |
+| Black-box result | 26 PASS, 4 FAIL of 30, 86.67%; see per-case provenance limits |
+| White-box result | Original five PASS in 0.41 s; separate guarded-fixture verification five PASS in 0.49 s |
 
-Only read-only repository/source inspection and documentation consistency checks were performed. No app imports, startup, HTTP calls, pytest, Selenium, white-box or formal manual tests were executed. The original checkout had untracked tasks.db and __pycache__/ before this task; they were not read for test results, altered or added to this repository.
+The [manual environment record](../evidence/manual/sqe-task1.wTi4kV/environment.txt), [manual summary](../tests/manual/execution-summary.md) and [white-box index](../evidence/whitebox/README.md) are the evidence sources. Date: 2026-11-29; manual header times are converted to Asia/Karachi when summarized. XML/coverage timestamps have no encoded offset; do not claim one.
 
-## Isolation and startup rationale
+## Python 3.14 setup issue (not an application defect)
 
-In database.py the SQLAlchemy engine uses `sqlite:///tasks.db`, relative to the **process working directory**. routes.py calls init_db() during import. Importing app/routes is therefore not a harmless environment check: it can create tables. Start from a fresh directory under /tmp and launch the original app by absolute path; Python still finds its adjacent modules, while tasks.db is created in the isolated working directory. Flask resolves static files against the original app root. No source edit, copied application, environment variable database override or Flask instance-path assumption is needed.
+The original .venv/pyvenv.cfg records Python **3.14.10**. The lead reports a compatibility issue using that environment with the project’s older dependency stack; no retained traceback/installation transcript identifies the precise failing dependency or exception. The successful workaround uses the existing uv-created Python **3.11.18** .venv311. Saved manual and pytest records demonstrate successful execution there. Do not classify the reported setup incompatibility as BUG-001–BUG-005 or assert a root cause unsupported by logs. No need to reproduce the broken environment.
 
-Use the foreground Flask CLI with `--no-reload --no-debugger` and debug disabled, as provided in the [execution guide](../tests/manual/execution-guide.md). It avoids the app.py debug reloader and makes stop/restart reproducible. Restart with the same working directory; starting from another directory would select another database. /tmp persists across a server restart but is not a durable evidence archive across OS cleanup/reboot; retain request/screenshot evidence in the testing repository’s run folder.
+Activate the existing environment, then inspect packages with uv rather than `python -m pip`, because this uv environment has no pip module:
 
-The upstream test_routes.py autouse fixture calls drop_all/create_all. **Do not run upstream pytest against any working directory/database containing manual evidence data.** No pytest execution is part of this task. Coordinate exclusive use of port 5000 and one tester per isolated database. Do not stop unrelated processes without checking ownership.
+```bash
+source /home/jordan/Desktop/SQE/task-manager/.venv311/bin/activate
+uv pip show --python "$VIRTUAL_ENV/bin/python" Flask Werkzeug SQLAlchemy pytest coverage
+```
 
-## Handout and team integration
+No dependency installation or virtual-environment change was needed for this audit. App dependencies remain upstream-owned. Frontend Bootstrap/icons load from jsDelivr; screenshots show styling loaded, but offline/CDN failure behavior is not tested.
 
-No assignment handout was found among files in the testing repository or the inspected SQE parent/application directories. The supplied Task 1 instructions are the available assignment baseline; external rubric compliance and any additional university deliverables cannot be verified without the handout. No additional deliverable is claimed missing from an unseen rubric.
+## Database isolation
 
-The inspected team repository initially contained only a one-line root README, .gitignore and directory placeholders. Partner-owned tests/selenium, tests/postman, tests/jmeter, tests/whitebox and corresponding evidence directories remain untouched. This documentation includes all requested Task 1 paths; execution evidence/results, automation by partners, later white-box work and the consolidated submission report remain pending by design.
+Application database.py uses plain SQLAlchemy `sqlite:///tasks.db`, relative to the **server process working directory**, not Flask’s instance directory. routes.py initializes tables during import. Starting via absolute app path from /tmp isolates manual data while preserving static-file resolution. Main run used `/tmp/sqe-task1.wTi4kV/tasks.db`; restart case used `/tmp/sqe-task1.wTi4kV/TC-025/tasks.db` before and after stop/restart. These files remain local and uncommitted. A server restart preserves disk data; browser refresh only issues new requests.
 
-## Documentation verification (not formal execution)
+The upstream pytest autouse fixture drops/recreates tables; never run it from a working directory containing original or manual evidence data. The testing repository’s revised white-box fixture uses a **separate absolute test-owned engine**, explicit SQE_WB_TMPDIR marker and resolved-path checks before every drop/create. [White-box instructions](../tests/whitebox/README.md) require a fresh designated temporary directory. Original unguarded test source is archived for provenance, not reuse.
 
-Verified 30 unique IDs (TC-001–TC-030), technique totals 7/6/4/6/2/5, required case fields, fixed payloads/status expectations, valid requirement/scenario references and the case-level traceability index. The design Markdown, design CSV and results ledger agree; all actual results remain Not Executed and all execution statuses Not Run. Both CSVs parse with 30 complete data records, including correctly quoted multiline steps. All local Markdown links resolve and execution-guide Bash blocks pass syntax parsing only. Source and request commands were not executed by these checks. Git whitespace checks and the documentation-only change review are part of the pre-commit review.
+## Integrity and scope
+
+Original checkout status remains the preexisting untracked tasks.db and __pycache__/; no tracked source changes. Hash checks around the safety verification include original tracked files, the original database and both manual databases. Existing source is pinned, not fixed. [The evidence audit](evidence-audit.md) records 770 original evidence files and all verification limits.
+
+Partner Selenium/Postman/JMeter files and branches are untouched. No PR merge or final PDF is performed. No handout was found in inspected SQE/project files, so university rubric-specific deliverables cannot be independently checked. No missing student roll numbers are invented.

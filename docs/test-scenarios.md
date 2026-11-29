@@ -1,6 +1,6 @@
 # Test scenarios
 
-The scenario baseline is unchanged. A case can support several scenarios; retrieval is also a checkpoint within creation, transition and lifecycle cases. All scenarios await execution.
+The scenario baseline is unchanged. A case can support several scenarios; retrieval is also a checkpoint within creation, transition and lifecycle cases. The 30 cases have audited execution results: 26 PASS and 4 FAIL. Scenario coverage remains partial where noted; see [the execution summary](../tests/manual/execution-summary.md).
 
 | ID | Scenario | Baseline requirements | Formal cases / coverage note |
 |---|---|---|---|
@@ -14,3 +14,7 @@ The scenario baseline is unchanged. A case can support several scenarios; retrie
 | TS-08 | Verify complete task lifecycle and persistence | FR-01–FR-06, FR-12 | TC-024, TC-025 |
 
 [Formal cases](../tests/blackbox/test-cases.md) give the primary scenario IDs. TS-02 is supported indirectly by their explicit GET/refresh/display checkpoints; this secondary link is recorded in the traceability matrix. Rejected-input cases may link to both creation/deadline scenarios and TS-07. No new formal cases were added to fill gaps.
+
+## Execution and complementary white-box scope
+
+TC-026/027/028 fail proposed expectations under TS-07; TC-029 fails QR-04 under TS-06. TC-001 backend verification is complete. The nested STT retry supplies selected transitions and preliminary attempts are excluded from case counts. WB-001 complements FR-11, WB-003 FR-03, WB-004 normal FR-08 service-level replacement, and WB-005 FR-05; these direct method calls do not fill missing UI/API acceptance coverage. WB-002 checks unchanged values, not reopening. [White-box analysis](white-box-testing.md) records the five paths.

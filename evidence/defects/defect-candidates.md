@@ -1,6 +1,6 @@
-# Unverified defect candidates
+# Defect candidate history and disposition
 
-All entries: **Candidate — requires verification**. Actual result: **Not Executed**. No formal case outcome or confirmed severity/priority is assigned. Inspection of source suggests where to look; it is not runtime evidence.
+The table below preserves the original pre-execution hypotheses. Its prospective wording is historical, not current results. Following evidence audit, CAND-01–CAND-05 map respectively to [BUG-001](BUG-001.md)–[BUG-005](BUG-005.md); observed behavior is verified with the provenance limits in those reports. CAND-06 is source-confirmed prompt/modal wording, retained as a documentation observation. CAND-07 is corroborated HTML error representation but the error-schema contract remains ambiguous. CAND-08 has no isolated execution evidence and remains unverified. Only the five promoted reports are counted in [the register](defect-register.md).
 
 | Candidate | Suspected discrepancy and inspection basis | Case / planned verification | Requirement provenance |
 |---|---|---|---|
@@ -13,4 +13,4 @@ All entries: **Candidate — requires verification**. Actual result: **Not Execu
 | CAND-07 | README broadly says endpoints return JSON, but routes use Flask abort without a custom JSON error handler; error responses may be HTML. | Observe and retain 400/404 response content types during supplied API cases. They assert status/state, not JSON error bodies; do not fail them solely on this candidate. | README API Endpoints says endpoints accept/return JSON; error representation is not separately specified. |
 | CAND-08 | strptime may accept some non-zero-padded date strings despite README’s YYYY-MM-DD wording. | No supplied case isolates date padding. Later agreed exploration would be needed; do not add a formal case or assume outcome here. | FR-10 documented representation; strict lexical rejection policy needs clarification. |
 
-See [the template](defect-report-template.md). Record actual observations before deciding whether a candidate is confirmed, rejected, a documentation issue, or a proposed requirement change. No application fixes are part of this work.
+See [the template](defect-report-template.md) for future findings. The current dispositions above supersede the original planned-verification column; no application fixes were made.

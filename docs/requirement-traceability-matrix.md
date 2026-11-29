@@ -1,6 +1,6 @@
 # Requirement traceability matrix
 
-This matrix maps planned coverage; it makes no execution or pass claims. Ranges are inclusive. Setup actions alone do not establish formal acceptance coverage. Requirements and quality expectations retain their [provenance](functional-requirements.md).
+This matrix retains the original planned-coverage mapping. The [execution summary](../tests/manual/execution-summary.md) records 26 PASS and 4 FAIL; that does not remove the coverage limits below. Ranges are inclusive. Setup actions alone do not establish formal acceptance coverage. Requirements and quality expectations retain their [provenance](functional-requirements.md).
 
 | Requirement | Test scenario | Test case IDs | Testing technique | Interface | Coverage and limits |
 |---|---|---|---|---|---|
@@ -69,3 +69,20 @@ Each of the 30 unique cases appears below. Primary scenario IDs match the formal
 FR-07 and FR-08 cannot be called fully covered across UI/API: the inspected UI lacks deadline controls, and the 30 cases contain no UI deadline operation. TC-029 addresses clearing only; normal API deadline replacement has no formal case. FR-02 is embedded rather than a dedicated retrieval test. Completion/reopening and title editing use UI calls with some API verification, rather than separate direct API behavior cases.
 
 Other gaps include API empty-string titles, invalid/null title edits, invalid PUT dates, leap-year boundaries, broader unsupported types, malformed JSON, wrong content types, direct never-created-ID checks, multi-user concurrency, accessibility and security. They are suggestions for later planning, not extra cases, confirmed defects or changes to the agreed expected outcomes. No title-length maximum or future-date restriction is assumed.
+
+## Execution, findings and service-level white-box complement
+
+| Reference | Audited evidence / result | Coverage implication |
+|---|---|---|
+| FR-01 / QR-01, QR-02, QR-05 | TC-001–TC-003 PASS; TC-026 and TC-028 FAIL; BUG-002/004 | Valid creation and UI rejection supported; API graceful-null/nonblank expectations fail |
+| FR-10 / QR-03 | Date POST cases PASS; TC-027 FAIL / BUG-003 | Format/calendar samples pass; unsupported numeric type produces 500 |
+| FR-07/FR-08 | API deadline creation cases PASS; BUG-001 | Documented UI deadline operations unavailable and have no formal UI case |
+| FR-08 / QR-04 | TC-029 FAIL / BUG-005 | Clearing fails; normal API replacement remains untested |
+| FR-12 | TC-025 PASS | Same-path restart supported; stop action operator-confirmed, no PID transcript |
+| FR-11 | TC-021 and TC-030 PASS; WB-001 PASS | API missing/deleted ID and service exception covered at their own interfaces |
+| FR-03 | WB-003 PASS | Direct service title replacement; not a direct API acceptance test |
+| FR-08 | WB-004 PASS | Direct service valid-date replacement fills a service-level gap only; missing API/UI coverage remains |
+| FR-05 | WB-005 PASS | Direct service completed=True; no additional WB reopening test |
+| Unchanged fields | WB-002 PASS | Optional omissions preserve values; no explicit-null clearing contract asserted |
+
+Five WB cases are additional designs in a different testing scope, not additional black-box cases. Function statement/branch coverage is 100%, not whole-application coverage. Full [white-box analysis](white-box-testing.md) and [defect register](../evidence/defects/defect-register.md) preserve provenance and limits.

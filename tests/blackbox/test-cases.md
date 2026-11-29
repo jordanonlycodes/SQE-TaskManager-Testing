@@ -1,6 +1,6 @@
 # Formal black-box test cases
 
-Design baseline: upstream `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`. Execution is pending. These 30 cases retain the project lead’s inputs and expected outcomes. Source inspection is not an actual test result.
+Design baseline: upstream `83d90a8b6bf970a93028e56f1dbe66926bbbeab0`. This is the frozen pre-execution design baseline: its Not Executed/Not Run fields are retained for historical design traceability. Current actual results and verdicts are in the [audited summary](../manual/execution-summary.md) and [results ledger](../manual/execution-results.csv). These 30 cases retain the project lead’s inputs and expected outcomes. Source inspection is not an actual test result.
 
 Use the [execution guide](../manual/execution-guide.md) for isolation, request capture, exact curl commands and cleanup. “Add” means the blue plus (+) submit button; Edit opens a browser prompt, not a modal. Replace `{id}` with a recorded real ID, never a guessed constant. UI refresh reloads saved data; only TC-025 stops and restarts the server.
 
