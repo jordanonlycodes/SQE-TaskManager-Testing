@@ -1,0 +1,3 @@
+# Preserve report binaries and avoid treating compressed PDF streams as text.
+*.pdf binary
+*.png binary

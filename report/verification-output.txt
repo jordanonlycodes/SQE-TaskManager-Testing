@@ -1,0 +1,7 @@
+PASS: 48 nonblank A4 pages, 2 landscape; 77 correct outline destinations; 15 figures and 39 tables in sequence; page numbers and text bounds.
+PASS: 258 PDF links; 87 distinct external destinations; all pinned evidence paths exist. External network availability is not asserted.
+PASS: all 30 canonical IDs in both design and execution tables; expected outcomes unchanged; actual narratives match CSV verbatim after layout whitespace; 26 PASS / 4 FAIL.
+PASS: original 5 WB cases; 14/14 function statements, 8/8 outcomes; CFG 13/16; Selenium 3 PASS; Newman 10/10/0; both final JTL metrics independently recalculated.
+PASS: 5 defect images + 3 Selenium images + CFG are byte-identical copies; 16 original API/JMeter and 11 Selenium paths match historical Git blobs.
+PDF: 48 pages; 6875377 bytes; SHA-256 eb31951e57bd21c3beb54b58e027ec0f462f0c31c7643b7028e38574ff6451a6
+No application, Selenium, pytest, Newman or JMeter tests executed. Visual review remains a separate human/agent inspection.
