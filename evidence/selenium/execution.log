@@ -1,0 +1,9 @@
+SQE Assignment 3 Task 4 Selenium run — 2026-11-29T10:20:02.463Z
+Application: http://127.0.0.1:5000
+Node: v26.13.1
+Python: Python 3.11.9
+TC-001 PASS: input="Bilal"; actual={"renderedTitle":"Bilal","checkboxId":"chk-1","checkboxSelected":false}; screenshot=evidence/selenium/TC-001-pass.png
+TC-002 PASS: input=""; actual={"baselineCount":0,"finalCount":0}; screenshot=evidence/selenium/TC-002-pass.png
+TC-003 PASS: input="   "; actual={"enteredValueLength":3,"baselineCount":0,"finalCount":0}; screenshot=evidence/selenium/TC-003-pass.png
+Summary: 3/3 passed, 0 failed
+Report: evidence/selenium/test-report.json

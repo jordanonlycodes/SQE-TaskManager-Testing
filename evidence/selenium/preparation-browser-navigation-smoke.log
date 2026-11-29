@@ -1,0 +1,3 @@
+﻿Run date: 2026-11-29T07:24:30.924Z
+Command: node ..\selenium-smoke.js
+{"browser":"chrome","version":"158.0.8127.88","title":"Task Manager","url":"http://127.0.0.1:5000/"}

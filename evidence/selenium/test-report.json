@@ -1,0 +1,127 @@
+{
+  "assignment": "SQE Assignment 3 — Task 4: Selenium Web Automation",
+  "executedAt": "2026-11-29T10:20:02.463Z",
+  "application": {
+    "repository": "BinaryNectar/task-manager",
+    "commit": "83d90a8",
+    "baseUrl": "http://127.0.0.1:5000"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "pythonVersion": "Python 3.11.9"
+  },
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "TC-001",
+      "requirement": "FR-01",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Positive",
+      "preconditions": "Application running, input field empty, no existing task named Bilal.",
+      "input": "Bilal",
+      "steps": [
+        "Open http://127.0.0.1:5000.",
+        "Locate the task title input field.",
+        "Enter Bilal.",
+        "Press Enter.",
+        "Wait for the new task to appear."
+      ],
+      "expected": "A new task named Bilal appears with its completion checkbox unchecked.",
+      "status": "PASS",
+      "startedAt": "2026-11-29T10:19:45.204Z",
+      "serverReady": true,
+      "initialTaskCount": 0,
+      "browser": {
+        "name": "chrome",
+        "version": "158.0.8127.88"
+      },
+      "actual": {
+        "renderedTitle": "Bilal",
+        "checkboxId": "chk-1",
+        "checkboxSelected": false
+      },
+      "appLog": "* Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 15:19:47] \"GET /tasks HTTP/1.1\" 200 -",
+      "screenshot": "evidence/selenium/TC-001-pass.png",
+      "finishedAt": "2026-11-29T10:19:51.587Z"
+    },
+    {
+      "id": "TC-002",
+      "requirement": "FR-01 (inferred UI input-validation requirement)",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Negative",
+      "preconditions": "Application running and input field empty.",
+      "input": "",
+      "steps": [
+        "Open the application.",
+        "Record the existing task count.",
+        "Leave the title field empty.",
+        "Click the Add button.",
+        "Verify the task list remains unchanged."
+      ],
+      "expected": "No new task is created.",
+      "status": "PASS",
+      "startedAt": "2026-11-29T10:19:51.588Z",
+      "serverReady": true,
+      "initialTaskCount": 0,
+      "browser": {
+        "name": "chrome",
+        "version": "158.0.8127.88"
+      },
+      "actual": {
+        "baselineCount": 0,
+        "finalCount": 0
+      },
+      "appLog": "* Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 15:19:53] \"GET /tasks HTTP/1.1\" 200 -",
+      "screenshot": "evidence/selenium/TC-002-pass.png",
+      "finishedAt": "2026-11-29T10:19:56.963Z"
+    },
+    {
+      "id": "TC-003",
+      "requirement": "FR-01 (inferred UI input-validation requirement)",
+      "scenario": "TS-01",
+      "technique": "Equivalence Partitioning",
+      "type": "Negative",
+      "preconditions": "Application running and input field empty.",
+      "input": "   ",
+      "steps": [
+        "Open the application.",
+        "Record the existing task count.",
+        "Enter exactly three spaces.",
+        "Click the Add button.",
+        "Verify the task list remains unchanged."
+      ],
+      "expected": "No new task is created.",
+      "status": "PASS",
+      "startedAt": "2026-11-29T10:19:56.964Z",
+      "serverReady": true,
+      "initialTaskCount": 0,
+      "browser": {
+        "name": "chrome",
+        "version": "158.0.8127.88"
+      },
+      "actual": {
+        "enteredValueLength": 3,
+        "baselineCount": 0,
+        "finalCount": 0
+      },
+      "appLog": "* Serving Flask app 'app'\r\n * Debug mode: off\r\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\r\n * Running on http://127.0.0.1:5000\r\nPress CTRL+C to quit\r\n127.0.0.1 - - [29/Nov/2026 15:19:59] \"GET /tasks HTTP/1.1\" 200 -",
+      "screenshot": "evidence/selenium/TC-003-pass.png",
+      "finishedAt": "2026-11-29T10:20:02.462Z"
+    }
+  ],
+  "defects": [
+    "None observed in TC-001, TC-002, or TC-003 during this run."
+  ],
+  "executionBlockers": [],
+  "limitations": [
+    "Bootstrap styles and icons are referenced from jsDelivr; these cases verify task behavior and do not assert external styling or icons.",
+    "Each case uses a fresh SQLite database in a temporary working directory that is removed after the case.",
+    "Chrome was exercised in headless mode; other browser engines were not covered."
+  ]
+}

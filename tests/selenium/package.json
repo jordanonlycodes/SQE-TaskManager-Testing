@@ -1,0 +1,12 @@
+{
+  "name": "sqe-taskmanager-selenium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Black-box Selenium WebDriver cases for SQE Assignment 3 Task Manager",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "^4.54.0"
+  }
+}
